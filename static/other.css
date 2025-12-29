@@ -1,0 +1,191 @@
+/* PAGE LAYOUT */
+.services-layout {
+    margin-top: 100px;
+    display: flex;
+    gap: 24px;
+    padding: 32px 6vw 40px;
+    background: radial-gradient(circle at top left, #1a2750 0, #050814 55%, #02040b 100%);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* SIDEBAR */
+.services-sidebar {
+    width: 260px;
+    background: linear-gradient(160deg, #050816 0%, #050816 40%, #091022 100%);
+    border-radius: 18px;
+    padding: 22px 20px 24px;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+    position: sticky;
+    top: 100px;
+    align-self: flex-start;
+}
+
+.sidebar-title {
+    color: #f9fafb;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.services-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.menu-link {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 12px;
+    color: #e5e7eb;
+    font-size: 15px;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: background 0.25s ease, transform 0.15s ease, color 0.25s ease;
+}
+
+.menu-link:hover {
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateX(2px);
+    color: #ffffff;
+}
+
+.menu-link.active {
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: #ffffff;
+}
+
+/* RIGHT CONTENT AREA */
+.services-content {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+/* CARDS */
+.service-card {
+    background: rgba(12, 18, 36, 0.98);
+    border-radius: 18px;
+    padding: 20px 18px 18px;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    backdrop-filter: blur(18px);
+}
+
+.service-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.service-card h3 {
+    color: #f9fafb;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.tag {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    background: rgba(37, 99, 235, 0.15);
+    border-radius: 999px;
+    padding: 4px 9px;
+    color: #93c5fd;
+    border: 1px solid rgba(37, 99, 235, 0.5);
+}
+
+.service-text {
+    font-size: 14px;
+    color: #d1d5db;
+    line-height: 1.5;
+}
+
+.service-points {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.service-points li {
+    position: relative;
+    padding-left: 16px;
+    font-size: 13px;
+    color: #9ca3af;
+}
+
+.service-points li::before {
+    content: "•";
+    position: absolute;
+    left: 4px;
+    top: 0;
+    color: #60a5fa;
+}
+
+.service-btn {
+    margin-top: 8px;
+    align-self: flex-start;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: none;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-weight: 600;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: #ffffff;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.15s ease;
+    box-shadow: 0 10px 25px rgba(37, 99, 235, 0.45);
+}
+
+.service-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 12px 30px rgba(59, 130, 246, 0.6);
+    opacity: 0.96;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .services-layout {
+        flex-direction: column;
+        padding-inline: 16px;
+    }
+
+    .services-sidebar {
+        position: static;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .services-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .menu-link {
+        flex: 1 1 48%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .menu-link {
+        flex: 1 1 100%;
+    }
+
+    .services-layout {
+        padding-inline: 12px;
+    }
+}

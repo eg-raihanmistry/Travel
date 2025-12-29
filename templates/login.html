@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+<title>Login — NatTrav</title>
+{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'login.css' %}">
+
+<div class="page-wrapper">
+
+    <div class="auth-container auth-box" id="loginBox">
+        <h2>Login</h2>
+
+        {% if error %}
+            <p style="color:#ff4d4d;">{{ error }}</p>
+        {% endif %}
+
+        <form action="/login/" method="POST">
+            {% csrf_token %}
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit" class="neon-btn">Login</button>
+        </form>
+
+        <p>Don't have an account? 
+            <span class="link-span" onclick="showRegister()">Register</span>
+        </p>
+    </div>
+
+
+    <div class="auth-container auth-box hidden" id="registerBox">
+        <h2>Create Account</h2>
+
+        <form action="/register/" method="POST">
+            {% csrf_token %}
+            <input type="text" name="name" placeholder="Full Name" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Create Password" required>
+            <button type="submit" class="neon-btn">Register</button>
+        </form>
+
+        <p>Already have an account? 
+            <span class="link-span" onclick="showLogin()">Login</span>
+        </p>
+    </div>
+
+</div>
+
+<script>
+function showRegister(){
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("registerBox").classList.remove("hidden");
+}
+function showLogin(){
+    document.getElementById("registerBox").classList.add("hidden");
+    document.getElementById("loginBox").classList.remove("hidden");
+}
+</script>
+
+{% endblock %}

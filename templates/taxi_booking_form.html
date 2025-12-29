@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}
+<title>Confirm Taxi Booking — NatTrav</title>
+{% endblock %}
+
+{% block content %}
+<style>
+.page-wrapper {
+  margin-top: 100px;
+    display:flex;
+    justify-content:center;
+    padding:60px 16px;
+    background:#020617;
+}
+.form-card {
+    width: 680px;
+    background:#020617;
+    border-radius:16px;
+    border:1px solid rgba(255,214,65,0.3);
+    padding:24px 26px;
+    color:#f9f9f9;
+}
+h2 {
+    margin-bottom:4px;
+}
+.sub {
+    font-size:13px;
+    opacity:0.8;
+    margin-bottom:16px;
+}
+.summary-box {
+    border-radius:12px;
+    border:1px dashed rgba(255,214,65,0.4);
+    padding:12px 14px;
+    margin-bottom:18px;
+    background:rgba(15,23,42,0.8);
+    font-size:14px;
+}
+.summary-row {
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    margin-bottom:4px;
+}
+label {
+    font-size:13px;
+    font-weight:600;
+    margin-top:10px;
+}
+input, textarea {
+    width:100%;
+    padding:9px 10px;
+    border-radius:10px;
+    border:1px solid rgba(148,163,184,0.6);
+    background:#020617;
+    color:#e5e7eb;
+    font-size:14px;
+}
+input:focus, textarea:focus {
+    outline:none;
+    border-color:#facc15;
+    box-shadow:0 0 0 1px rgba(250,204,21,0.4);
+}
+textarea {
+    min-height:80px;
+    resize:vertical;
+}
+.btn-main {
+    margin-top:18px;
+    width:100%;
+    padding:11px;
+    border-radius:999px;
+    border:none;
+    cursor:pointer;
+    background:linear-gradient(135deg,#facc15,#f97316);
+    color:#020617;
+    font-weight:700;
+    font-size:15px;
+}
+.btn-main:hover {
+    transform:translateY(-1px);
+}
+</style>
+
+<section class="page-wrapper">
+  <div class="form-card">
+    <h2>Confirm Taxi — {{ taxi_name }}</h2>
+    <p class="sub">Complete passenger details and confirm your ride.</p>
+
+    <div class="summary-box">
+      <div class="summary-row">
+        <span>Route</span>
+        <span><strong>{{ pickup }}</strong> → <strong>{{ drop }}</strong></span>
+      </div>
+      <div class="summary-row">
+        <span>Taxi Type</span>
+        <span>{{ car_type|default:"Taxi" }} • {{ trip_type|default:"Trip" }}</span>
+      </div>
+      <div class="summary-row">
+        <span>Approx Fare</span>
+        <span>{{ price|default:"—" }}</span>
+      </div>
+    </div>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <input type="hidden" name="taxi_code" value="{{ taxi_id }}">
+      <input type="hidden" name="taxi_name" value="{{ taxi_name }}">
+      <input type="hidden" name="pickup" value="{{ pickup }}">
+      <input type="hidden" name="drop" value="{{ drop }}">
+      <input type="hidden" name="trip_type" value="{{ trip_type }}">
+      <input type="hidden" name="car_type" value="{{ car_type }}">
+      <input type="hidden" name="price" value="{{ price }}">
+
+      <label>Full Name</label>
+      <input type="text" name="full_name" required>
+
+      <label>Mobile Number</label>
+      <input type="text" name="phone" required>
+
+      <label>Trip Date &amp; Time</label>
+      <input type="datetime-local"
+             name="trip_datetime"
+             value="{% if initial_date %}{{ initial_date }}T{{ initial_time }}{% endif %}"
+             required>
+
+      <label>Passengers</label>
+      <input type="number" name="passengers" min="1" value="1">
+
+      <label>Special Notes (optional)</label>
+      <textarea name="notes" placeholder="Landmark, luggage info, special assistance etc."></textarea>
+
+      <button type="submit" class="btn-main">Confirm Taxi Booking</button>
+    </form>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,137 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {% block title %}
+    <title>NatTrav — Book Your Journey</title>
+    {% endblock %}
+
+    <link rel="stylesheet" href="{% static 'base.css' %}">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="main-header">
+    
+    <!-- LOGO -->
+    <a href="{% url 'home' %}" style="text-decoration: none;">
+        <div class="logo">NatTrav</div>
+    </a>
+{% block nav %}
+    <!-- Desktop Navigation -->
+    <nav class="nav-links">
+        <a href="{% url 'home' %}" class="active">Home</a>
+        <a href="{% url 'bookings' %}" style=" border:2px solid, red; border-radius: 20px;">bookings</a>
+        <a href="{% url "offers" %}">Offers</a>
+        <a href="{% url "support" %}">Support</a>
+    </nav>
+{% endblock nav %}
+    <!-- RIGHT SECTION -->
+    <div class="right-controls">
+
+        {% if user.is_authenticated %}
+            <span style="color:white; margin-right:12px;">Hi, {{ user.first_name }}</span>
+            <a href="/logout/">
+                <button class="login-btn">Logout</button>
+            </a>
+        {% else %}
+            <a href="/login/">
+                <button class="login-btn">Login</button>
+            </a>
+        {% endif %}
+
+        <div class="theme-toggle" onclick="toggleTheme()">🌙</div>
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
+    </div>
+
+    <!-- TRANSPORT TABS -->
+    <div class="transport-tabs">
+
+        <div class="dropdown">
+            <a href="{% url 'train_book' %}"><button class="tab">🚆 Train</button></a>
+        </div>
+
+        <a href="{% url 'bus_booking' %}"><button class="tab">🚌 Bus</button></a>
+        <a href="{% url 'taxi_booking' %}"><button class="tab">🚖 Taxi</button></a>
+        <a href="{% url 'flight_booking' %}"><button class="tab">✈ Flight</button></a>
+        <a href="{% url 'ship_booking' %}"><button class="tab">🚢 Ship</button></a>
+
+            <a href="{% url "other" %}"><button class="tab">➕ Other Services</button></a>
+    </div>
+</header>
+
+
+<!-- ========== MOBILE SIDEBAR ========== -->
+<div class="sidebar" id="sidebar">
+    
+    <span class="sidebar-title">Main</span>
+    <a href="{% url "home" %}" class="active">Home</a>
+    <a href="{% url "bookings" %}">Bookings</a>
+    <a href="{% url "offers" %}">Offers</a>
+    <a href="{% url "support" %}">Support</a>
+
+    <hr>
+
+    <span class="sidebar-title">Transport</span>
+    <a href="/train-booking">🚆 Train Booking</a>
+    <a href="/bus_booking">🚌 Bus</a>
+    <a href="/taxi_booking">🚖 Taxi</a>
+    <a href="/flight_booking">✈ Flight</a>
+    <a href="/ship_booking">🚢 Ship</a>
+
+    <hr>
+
+    <span class="sidebar-title">More Services</span>
+    <a href="/hotels">🏨 Hotels</a>
+    <a href="/holiday">🌍 Holiday Packages</a>
+    <a href="/visa">🛂 Visa Assistance</a>
+    <a href="/tours">🎟 Tours & Activities</a>
+
+    <hr>
+
+    {% if user.is_authenticated %}
+        <a href="/logout/">Logout</a>
+    {% else %}
+        <a href="/login/">Login</a>
+    {% endif %}
+
+    <button onclick="toggleMenu()" class="close-sidebar">Close</button>
+</div>
+
+
+<!-- MAIN CONTENT AREA -->
+{% block content %}
+{% endblock content %}
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    <p>© 2025 NationTravel — All Rights Reserved</p>
+</footer>
+
+
+<script>
+
+    // Theme Switch
+    function toggleTheme(){
+        document.body.classList.toggle("dark-mode");
+    }
+
+    // Sidebar Toggle
+    function toggleMenu(){
+        const sidebar = document.getElementById("sidebar");
+        sidebar.style.right = sidebar.style.right === "0px" ? "-280px" : "0px";
+    }
+
+</script>
+
+</body>
+</html>

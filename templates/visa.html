@@ -1,0 +1,411 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+<title>Visa Assistance — NatTrav</title>
+{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'visa_b.css' %}">
+
+<section class="page-wrapper">
+  <div class="visa-container">
+
+    <!-- FILTERS -->
+    <aside class="filter-box">
+      <h3>Filters</h3>
+
+      <label>Visa Type</label>
+      <select id="filterType">
+        <option value="ALL">All</option>
+        <option value="Tourist">Tourist</option>
+        <option value="Business">Business</option>
+        <option value="Student">Student</option>
+        <option value="Work">Work</option>
+      </select>
+
+      <label>Region</label>
+      <select id="filterRegion">
+        <option value="ALL">All</option>
+        <option value="Asia">Asia</option>
+        <option value="Europe">Europe</option>
+        <option value="MiddleEast">Middle East</option>
+        <option value="USACanada">USA/Canada</option>
+      </select>
+
+      <h2 class="sidebar-title">Services</h2>
+      <nav class="services-menu">
+          <a href="{% url 'hotels' %}" class="menu-link ">Hotels</a>
+          <a href="{% url 'holiday' %}" class="menu-link">Holiday Packages</a>
+          <a href="{% url 'visa' %}" class="menu-link active">Visa Assistance</a>
+          <a href="{% url 'tours' %}" class="menu-link">Tours &amp; Activities</a>
+          <a href="{% url 'guides' %}" class="menu-link">Tour Guides</a>
+      </nav>
+    </aside>
+
+    <div class="page-card">
+      <h2>Visa Assistance</h2>
+      <p class="subtitle">We help prepare documents, application, and guidance for travel visas.</p>
+
+      <form class="visa-form" onsubmit="return false;">
+
+        <div class="form-row">
+          <label>Destination Country</label>
+          <input id="visaCountry" type="text" placeholder="Japan / UAE / USA / Thailand">
+        </div>
+
+        <div class="form-row">
+          <label>Visa Type</label>
+          <select id="visaType">
+            <option value="ALL">Any</option>
+            <option value="Tourist">Tourist</option>
+            <option value="Business">Business</option>
+            <option value="Student">Student</option>
+            <option value="Work">Work</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label>Urgency</label>
+          <select id="visaUrgency">
+            <option value="ALL">Normal Processing</option>
+            <option value="Urgent">Urgent / Fast Track</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label>Passport Type</label>
+          <select>
+            <option>Indian Passport</option>
+          </select>
+        </div>
+
+        <button class="primary-btn" id="btnSearchVisa">Search Visa</button>
+
+      </form>
+
+      <hr style="opacity:0.2;margin:20px 0;">
+
+      <div id="visaResults"></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ========== VISA CONFIRM MODAL ========== -->
+<div class="modal-backdrop" id="visaModal">
+  <div class="modal-card">
+      <h3>Confirm Visa Assistance</h3>
+      <p id="modalVisaName" class="modal-main-text"></p>
+      <p class="modal-sub-text" id="modalVisaCountry"></p>
+
+      <button class="btn-modal-continue" id="btnVisaConfirm">Continue</button>
+      <button class="btn-modal-cancel" id="btnVisaClose">Cancel</button>
+  </div>
+</div>
+
+<script>
+// backend info
+const isLoggedIn = {% if user.is_authenticated %}true{% else %}false{% endif %};
+const visaBookingUrl = "{% url 'visa_book' %}";
+const loginUrl = "{% url 'login' %}";
+
+// ===== VISA DATA (Realistic Style) =====
+const visas = [
+  {
+    id:"V01",
+    name:"Dubai Tourist Visa (30 Days)",
+    country:"UAE",
+    region:"MiddleEast",
+    type:"Tourist",
+    price:6500,
+    img:"{% static "img/visa.jpg" %}",
+    summary:"Short stay tourist visa ideal for travel, shopping and leisure.",
+    features:[
+      "30 days single entry visa support",
+      "Document verification + application submission",
+      "Flight, hotel & itinerary support available"
+    ]
+  },
+  {
+    id:"V02",
+    name:"Dubai Tourist Visa (60 Days)",
+    country:"UAE",
+    region:"MiddleEast",
+    type:"Tourist",
+    price:8200,
+    img:"{% static "img/visa.jpg" %}",
+    summary:"Extended Dubai stay suitable for long tourism or family visits.",
+    features:[
+      "60 days visa assistance (single entry)",
+      "End-to-end documentation support",
+      "Optional travel insurance add-on"
+    ]
+  },
+  {
+    id:"V03",
+    name:"Schengen Visa (France, Italy, Switzerland)",
+    country:"Schengen",
+    region:"Europe",
+    type:"Tourist",
+    price:12500,
+    img:"{% static "img/visa.jpg" %}",
+    summary:"European tourist visa covering 27 countries under Schengen area.",
+    features:[
+      "Document preparation & appointment booking",
+      "Cover letter + itinerary + hotel proof support",
+      "Travel insurance & flight reservation guidance"
+    ]
+  },
+  {
+    id:"V04",
+    name:"Thailand e-Visa Support",
+    country:"Thailand",
+    region:"Asia",
+    type:"Tourist",
+    price:2800,
+    img:"{% static "img/visa.jpg" %}",
+    summary:"Short vacation visa assistance for Thailand travelers.",
+    features:[
+      "Document check + online form submission",
+      "Travel itinerary & hotel support",
+      "Express processing available"
+    ]
+  },
+  {
+    id:"V05",
+    name:"Singapore Tourist Visa",
+    country:"Singapore",
+    region:"Asia",
+    type:"Tourist",
+    price:3200,
+    img:"{% static "img/visa.jpg" %}",
+    summary:"Visa support for family & leisure trips to Singapore.",
+    features:[
+      "Submission through authorized channels",
+      "Document checklist & formatting",
+      "Optional Marina Bay/Universal trip planning"
+    ]
+  },
+
+  // BUSINESS
+  {
+    id:"V10",
+    name:"USA Business Visa (B1/B2 Guidance)",
+    country:"USA",
+    region:"USACanada",
+    type:"Business",
+    price:15999,
+    img:"{% static "img/visa.jpg" %}",
+    summary:"Support for meetings, conferences & corporate travel to the US.",
+    features:[
+      "DS-160 guidance & interview preparation",
+      "Document checklist & cover letters",
+      "Appointment scheduling assistance"
+    ]
+  },
+  {
+    id:"V11",
+    name:"UK Business Visa",
+    country:"United Kingdom",
+    region:"Europe",
+    type:"Business",
+    price:14200,
+    img:"{% static "img/visa.jpg" %}",
+    summary:"Short-term UK business visit for meetings & official work.",
+    features:[
+      "Document review & formatting",
+      "Invitation letter templates",
+      "Biometrics & appointment support"
+    ]
+  },
+
+  // STUDENT
+  {
+    id:"V20",
+    name:"Canada Study Visa",
+    country:"Canada",
+    region:"USACanada",
+    type:"Student",
+    price:18999,
+    img:"{% static "img/visa.jpg" %}",
+    summary:"Assistance to study in Canada with full SOP & documentation help.",
+    features:[
+      "University/College application support",
+      "SOP drafting + visa documentation",
+      "Biometrics, GIC & tuition payment guidance"
+    ]
+  },
+  {
+    id:"V21",
+    name:"UK Student Visa (Tier 4)",
+    country:"United Kingdom",
+    region:"Europe",
+    type:"Student",
+    price:17499,
+    img:"{% static "img/visa.jpg" %}",
+    summary:"Support for study programs across UK universities.",
+    features:[
+      "CAS support, SOP, document preparation",
+      "Financial proof guidance",
+      "Pre-departure travel support"
+    ]
+  },
+
+  // WORK
+  {
+    id:"V30",
+    name:"Japan Skilled Worker Visa Guidance",
+    country:"Japan",
+    region:"Asia",
+    type:"Work",
+    price:22999,
+    img:"{% static "img/visa.jpg" %}",
+    summary:"Visa guidance for Japan employment categories under Specified Skills.",
+    features:[
+      "Document checklist and translations",
+      "Embassy filing guidance",
+      "Travel & relocation support"
+    ]
+  },
+  {
+    id:"V31",
+    name:"Germany Work Visa",
+    country:"Germany",
+    region:"Europe",
+    type:"Work",
+    price:24999,
+    img:"{% static "img/visa.jpg" %}",
+    summary:"Work visa support for skilled roles in Germany.",
+    features:[
+      "Document preparation & checklist",
+      "Blocked account and insurance guidance",
+      "Travel support and embassy interview tips"
+    ]
+  }
+];
+
+let selectedVisa = null;
+const visaModal = document.getElementById("visaModal");
+const modalVisaName = document.getElementById("modalVisaName");
+const modalVisaCountry = document.getElementById("modalVisaCountry");
+
+// RENDER
+function renderVisas(list) {
+  const res = document.getElementById("visaResults");
+  res.innerHTML = "";
+
+  if (!list.length) {
+    res.innerHTML = "<p>No visas found for selection.</p>";
+    return;
+  }
+
+  list.forEach(v => {
+    const featureHtml = v.features.map(f => `<li>${f}</li>`).join("");
+
+    res.innerHTML += `
+      <div class="visa-card">
+        <img src="${v.img}" class="visa-img">
+
+        <div class="visa-info">
+          <h3>${v.name}</h3>
+          <small>${v.country} • ${v.type}</small>
+
+          <p class="item-summary">${v.summary}</p>
+
+          <ul class="item-points">${featureHtml}</ul>
+        </div>
+
+        <div class="visa-meta">
+          <div class="visa-price">₹${v.price}</div>
+          <button class="btn-apply"
+                  data-visa-id="${v.id}"
+                  data-visa-name="${v.name}"
+                  data-visa-country="${v.country}"
+                  data-visa-type="${v.type}">
+            Apply Now
+          </button>
+        </div>
+      </div>
+    `;
+  });
+
+  attachVisaButtons();
+}
+
+function attachVisaButtons() {
+  document.querySelectorAll(".btn-apply").forEach(btn => {
+    btn.onclick = () => {
+      if (!isLoggedIn) {
+        window.location.href = loginUrl;
+        return;
+      }
+
+      selectedVisa = {
+        id: btn.dataset.visaId,
+        name: btn.dataset.visaName,
+        country: btn.dataset.visaCountry,
+        type: btn.dataset.visaType
+      };
+
+      modalVisaName.textContent = selectedVisa.name;
+      modalVisaCountry.textContent = `${selectedVisa.country} • ${selectedVisa.type} Visa`;
+      visaModal.classList.add("show");
+    };
+  });
+}
+
+document.getElementById("btnVisaClose").onclick = () => {
+  visaModal.classList.remove("show");
+};
+
+document.getElementById("btnVisaConfirm").onclick = () => {
+  if (!selectedVisa) return;
+
+  const url = `${visaBookingUrl}?country=${encodeURIComponent(selectedVisa.country)}&type=${encodeURIComponent(selectedVisa.type)}&name=${encodeURIComponent(selectedVisa.name)}&id=${encodeURIComponent(selectedVisa.id)}`;
+  window.location.href = url;
+};
+
+
+// FILTER
+function filterVisas() {
+  const country = document.getElementById("visaCountry").value.toLowerCase();
+  const type = document.getElementById("visaType").value;
+  const sideType = document.getElementById("filterType").value;
+  const regionFilter = document.getElementById("filterRegion").value;
+  const urgency = document.getElementById("visaUrgency").value;
+
+  let result = visas;
+
+  if (country) {
+    result = result.filter(v =>
+      v.country.toLowerCase().includes(country) ||
+      v.name.toLowerCase().includes(country)
+    );
+  }
+
+  const appliedType = type !== "ALL" ? type :
+                      (sideType !== "ALL" ? sideType : "ALL");
+
+  if (appliedType !== "ALL") {
+    result = result.filter(v => v.type === appliedType);
+  }
+
+  if (regionFilter !== "ALL") {
+    result = result.filter(v => v.region === regionFilter);
+  }
+
+  // urgency filter is only UI hint here, no real data flag
+  renderVisas(result);
+}
+
+document.getElementById("btnSearchVisa").onclick = filterVisas;
+document.getElementById("filterType").onchange = filterVisas;
+document.getElementById("filterRegion").onchange = filterVisas;
+document.getElementById("visaType").onchange = filterVisas;
+
+// initial load
+renderVisas(visas);
+</script>
+
+{% endblock %}

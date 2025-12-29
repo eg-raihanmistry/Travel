@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+<title>Ship Booking — NatTrav</title>
+{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'ship.css' %}">
+
+<section class="page-wrapper">
+  <div class="page-card">
+
+    <h2>Ship & Cruise Booking</h2>
+    <p class="subtitle">Popular routes shown first • Search for full options</p>
+
+    <!-- SEARCH FORM -->
+    <form class="train-form" onsubmit="return false;">
+      <div class="form-row">
+        <label>From Port</label>
+        <input id="fromPort" type="text" placeholder="Port Name">
+      </div>
+
+      <div class="form-row">
+        <label>To Port</label>
+        <input id="toPort" type="text" placeholder="Destination Port">
+      </div>
+
+      <div class="form-row">
+        <label>Sailing Date</label>
+        <input id="sailDate" type="date">
+      </div>
+
+      <div class="form-row">
+        <label>Cabin Type</label>
+        <select id="cabinType">
+          <option value="ANY">Any</option>
+          <option>Deck Seat</option>
+          <option>AC Cabin</option>
+          <option>Luxury Suite</option>
+          <option>Private Cruise Room</option>
+        </select>
+      </div>
+
+      <button class="primary-btn" id="btnSearchShip">Search</button>
+    </form>
+
+    <hr style="opacity:0.2;margin:20px 0;">
+    <div id="shipResults"></div>
+
+  </div>
+</section>
+
+<script>
+const isLoggedIn = {% if user.is_authenticated %}true{% else %}false{% endif %};
+
+const ships = [
+  { id:"S101", name:"Kolkata → Haldia Ferry", from:"Kolkata", to:"Haldia", cabin:"Deck Seat", time:"07:00", price:"₹350" },
+  { id:"S102", name:"Chennai → Andaman Cruise", from:"Chennai", to:"Port Blair", cabin:"AC Cabin", time:"18:00", price:"₹8,500" },
+  { id:"S103", name:"Goa → Mumbai Cruise", from:"Goa", to:"Mumbai", cabin:"Luxury Suite", time:"21:30", price:"₹12,000" },
+  { id:"S104", name:"Kochi → Lakshadweep SeaBoat", from:"Kochi", to:"Lakshadweep", cabin:"Private Cruise Room", time:"10:15", price:"₹14,500" },
+  { id:"S105", name:"Kolkata → Sundarban Cruise", from:"Kolkata", to:"Sundarban", cabin:"AC Cabin", time:"06:00", price:"₹5,500" },
+  { id:"S106", name:"Goa → Cochin Coastal Tour", from:"Goa", to:"Kochi", cabin:"Deck Seat", time:"09:00", price:"₹7,800" },
+];
+
+const results = document.getElementById("shipResults");
+
+// render
+function renderShips(list) {
+  results.innerHTML = "";
+  list.forEach(s => {
+    results.innerHTML += `
+      <div class="train-card" style="background:#001c33;border:1px solid #00aaff;color:#cdeeff;padding:18px;border-radius:12px;display:flex;justify-content:space-between;margin-bottom:12px;">
+
+        <div>
+          <h3>${s.name}</h3>
+          <small>${s.from} → ${s.to} • ${s.cabin}</small>
+        </div>
+
+        <div style="text-align:right;">
+          <div style="font-size:20px;font-weight:bold;">${s.price}</div>
+
+          <button class="primary-btn btn-book"
+            data-id="${s.id}"
+            data-name="${s.name}"
+            data-from="${s.from}"
+            data-to="${s.to}"
+            data-cabin="${s.cabin}"
+            data-time="${s.time}"
+            data-price="${s.price}">
+            Book
+          </button>
+        </div>
+
+      </div>
+    `;
+  });
+
+  attachBook();
+}
+
+// book button
+function attachBook() {
+  document.querySelectorAll(".btn-book").forEach(btn => {
+    btn.onclick = () => {
+
+      if (!isLoggedIn) return window.location.href = "/login/";
+
+      const params = new URLSearchParams({
+        name: btn.dataset.name,
+        from: btn.dataset.from,
+        to: btn.dataset.to,
+        cabin: btn.dataset.cabin,
+        time: btn.dataset.time,
+        price: btn.dataset.price,
+        date: document.getElementById("sailDate").value || ""
+      });
+
+      window.location.href = `/book-ship/${btn.dataset.id}/?${params.toString()}`;
+    };
+  });
+}
+
+// search
+document.getElementById("btnSearchShip").onclick = () => {
+  let from = document.getElementById("fromPort").value.toLowerCase();
+  let to = document.getElementById("toPort").value.toLowerCase();
+  let cabin = document.getElementById("cabinType").value;
+
+  let filtered = ships.filter(s =>
+    (from === "" || s.from.toLowerCase().includes(from)) &&
+    (to === "" || s.to.toLowerCase().includes(to)) &&
+    (cabin === "ANY" || s.cabin === cabin)
+  );
+
+  renderShips(filtered);
+};
+
+// show default
+renderShips(ships);
+
+</script>
+
+{% endblock %}

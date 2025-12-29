@@ -1,0 +1,79 @@
+body {
+    background: #0c1022;
+    color: white;
+    font-family: "Poppins", sans-serif;
+}
+
+/* Wrapper */
+.page-wrapper {
+    padding: 80px;
+    display: flex;
+    justify-content: center;
+    margin-top: 100px;
+}
+
+/* Main Card */
+.page-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 15px;
+    padding: 40px;
+    width: 85%;
+    box-shadow: 0 0 25px rgba(0,255,255,0.15);
+    backdrop-filter: blur(10px);
+}
+
+/* Title Glow */
+.title-glow {
+    font-size: 32px;
+    font-weight: 700;
+    text-shadow: 0 0 15px cyan;
+}
+
+.subtitle {
+    margin-top: 8px;
+    opacity: 0.8;
+}
+
+/* Cards Grid */
+.offers-grid, .support-grid {
+    margin-top: 40px;
+    display: grid;
+    gap: 25px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+/* Box Style */
+.offer-box, .support-box {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(0,255,255,0.2);
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0,255,255,0.1);
+    transition: 0.3s;
+}
+
+.offer-box:hover, .support-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px rgba(0,255,255,0.3);
+}
+
+/* Button */
+.btn-primary {
+    margin-top: 15px;
+    padding: 10px 25px;
+    background: #00ffd5;
+    border: none;
+    color: #000;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 0 10px rgba(0,255,255,0.6);
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background: #00c9aa;
+    box-shadow: 0 0 20px rgba(0,255,255,0.9);
+}

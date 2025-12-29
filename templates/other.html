@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+<title>Travel Services — NatTrav</title>
+{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'other.css' %}">
+
+<section class="services-layout">
+
+    <!-- LEFT SIDE MENU  -->
+    <aside class="services-sidebar">
+        <h2 class="sidebar-title">Services</h2>
+        <nav class="services-menu">
+            <!-- Replace # with your Django urls -->
+            <a href="{% url 'other' %}" class="menu-link active">Services</a>
+            <a href="{% url 'hotels' %}" class="menu-link">Hotels</a>
+            <a href="{% url 'holiday' %}" class="menu-link">Holiday Packages</a>
+            <a href="{% url 'visa' %}" class="menu-link">Visa Assistance</a>
+            <a href="{% url 'tours' %}" class="menu-link">Tours &amp; Activities</a>
+            <a href="{% url 'guides' %}" class="menu-link">Tour Guides</a>
+        </nav>
+    </aside>
+
+    <!-- RIGHT SIDE CONTENT -->
+    <div class="services-content">
+
+        <!-- Hotels -->
+        <section class="service-card" id="hotels">
+            <div class="service-header">
+                <h3>Hotels</h3>
+                <span class="tag">Stay</span>
+            </div>
+            <p class="service-text">
+                Find verified hotels, homestays and resorts across India and abroad.
+                Filter by price, rating, location and amenities in a few clicks.
+            </p>
+            <ul class="service-points">
+                <li>Budget, mid-range &amp; luxury options</li>
+                <li>Genuine ratings &amp; photos</li>
+                <li>Free cancellation on select stays</li>
+            </ul>
+            <a href="{% url 'hotels' %}" class="service-btn">Search Hotels</a>
+        </section>
+
+        <!-- Holiday Packages -->
+        <section class="service-card" id="packages">
+            <div class="service-header">
+                <h3>Holiday Packages</h3>
+                <span class="tag">Trips</span>
+            </div>
+            <p class="service-text">
+                Ready-made and fully customisable tour packages for couples, family,
+                group and solo trips.
+            </p>
+            <ul class="service-points">
+                <li>Flight + hotel + sightseeing in one plan</li>
+                <li>EMI and budget-friendly options</li>
+                <li>Dedicated trip manager for support</li>
+            </ul>
+            <a href="{% url 'holiday' %}" class="service-btn">View Packages</a>
+        </section>
+
+        <!-- Visa Assistance -->
+        <section class="service-card" id="visa">
+            <div class="service-header">
+                <h3>Visa Assistance</h3>
+                <span class="tag">Support</span>
+            </div>
+            <p class="service-text">
+                Get guidance for tourist, student and business visas with proper
+                documentation support.
+            </p>
+            <ul class="service-points">
+                <li>Checklist for required documents</li>
+                <li>Form filling &amp; appointment support</li>
+                <li>Updates on visa status and emails</li>
+            </ul>
+            <a href="{% url 'visa' %}" class="service-btn">Get Visa Help</a>
+        </section>
+
+        <!-- Tours & Activities -->
+        <section class="service-card" id="tours">
+            <div class="service-header">
+                <h3>Tours &amp; Activities</h3>
+                <span class="tag">Experiences</span>
+            </div>
+            <p class="service-text">
+                Book city tours, adventure activities, entry tickets and day trips
+                in advance.
+            </p>
+            <ul class="service-points">
+                <li>Local sightseeing &amp; transfers</li>
+                <li>Adventure, theme parks &amp; events</li>
+                <li>Instant confirmation for many activities</li>
+            </ul>
+            <a href="{% url 'tours' %}" class="service-btn">Explore Activities</a>
+        </section>
+
+        <!-- Tour Guides -->
+        <section class="service-card" id="guides">
+            <div class="service-header">
+                <h3>Tour Guides</h3>
+                <span class="tag">Local</span>
+            </div>
+            <p class="service-text">
+                Hire verified local guides for languages, culture walks and
+                customised experiences.
+            </p>
+            <ul class="service-points">
+                <li>Certified city &amp; heritage guides</li>
+                <li>Multiple language options</li>
+                <li>Half-day and full-day bookings</li>
+            </ul>
+            <a href="{% url 'guides' %}" class="service-btn">Find a Guide</a>
+        </section>
+
+    </div>
+</section>
+
+{% endblock %}

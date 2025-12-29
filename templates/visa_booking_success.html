@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}
+<title>Visa Request Submitted — NatTrav</title>
+{% endblock %}
+
+{% block content %}
+<style>
+.success-wrap {
+  margin-top: 100px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:60px 16px;
+    background: linear-gradient(135deg,#0a1d47,#001331);
+}
+
+.success-card {
+    width: 600px;
+    padding: 30px;
+    background: #e9f1ff;
+    border-radius: 20px;
+    border:1px solid #9fbbff;
+    text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,0.55);
+}
+
+.success-id {
+    margin:12px 0;
+    font-size:14px;
+    letter-spacing:3px;
+    color:#05295c;
+    font-weight:700;
+}
+</style>
+
+<section class="success-wrap">
+  <div class="success-card">
+    <h2 style="color:red;" >Visa Request Submitted!</h2>
+    <p style="color:lightblueblue;">Thank you, {{ booking.full_name }}.</p>
+    <p class="success-id" style="color:dark;">ID — {{ booking.booking_id }}</p>
+
+    <p style="color:#ff9d00ff;"><strong>Country:</strong> {{ booking.country }}</p>
+    <p style="color:#ff9d00ff;"><strong>Visa Type:</strong> {{ booking.visa_type }}</p>
+    <p style="color:#ff9d00ff;"><strong>Travel Start:</strong> {{ booking.start_date }}</p>
+
+    <button onclick="window.location.href='{% url 'bookings' %}'"
+            style="margin-top:18px;padding:10px 24px;border-radius:12px;background:#2563eb;color:white;border:none;">
+      View Bookings
+    </button>
+  </div>
+</section>
+{% endblock %}

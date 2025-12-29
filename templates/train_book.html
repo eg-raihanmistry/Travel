@@ -1,0 +1,500 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+<title>Smart Train Booking — NatTrav</title>
+{% endblock title %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'train_book.css' %}">
+
+<div class="page-wrapper">
+    <div class="page-inner">
+        <div class="page-title">
+            <h1>Smart Train Finder</h1>
+            <p>Local / Metro — from current time • Long Journey — by selected day</p>
+        </div>
+
+        <div class="glass-card">
+            <!-- TABS -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="localTab">
+                    <span class="icon">🚈</span> Local & Metro (Now → Upcoming)
+                </button>
+                <button class="tab-btn" data-tab="longTab">
+                    <span class="icon">🚆</span> Long Journey (By Day)
+                </button>
+            </div>
+
+            <!-- LOCAL / METRO TAB -->
+            <div id="localTab" class="tab-content active">
+                <p class="pill-note">
+                    Local & Metro trains are automatically filtered from your
+                    <strong>current time</strong> to upcoming departures.
+                </p>
+
+                <div class="search-row">
+                    <div class="field-group">
+                        <label for="localFrom">From</label>
+                        <select id="localFrom">
+                            <option value="ANY">Any</option>
+                            <option>Sealdah</option>
+                            <option>Barasat</option>
+                            <option>Bidhan Nagar</option>
+                            <option>Dum Dum</option>
+                            <option>Noapara</option>
+                            <option>Ultadanga</option>
+                            <option>Park Street</option>
+                            <option>Esplanade</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="localTo">To</label>
+                        <select id="localTo">
+                            <option value="ANY">Any</option>
+                            <option>Sealdah</option>
+                            <option>Barasat</option>
+                            <option>Bidhan Nagar</option>
+                            <option>Dum Dum</option>
+                            <option>Noapara</option>
+                            <option>Ultadanga</option>
+                            <option>Park Street</option>
+                            <option>Esplanade</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label>&nbsp;</label>
+                        <button class="btn-primary" id="btnSearchLocal">
+                            🔄 Refresh from Current Time
+                        </button>
+                    </div>
+                </div>
+
+                <div id="localResults" class="results-wrapper">
+                    <!-- Local results injected here -->
+                </div>
+            </div>
+
+            <!-- LONG JOURNEY TAB -->
+            <div id="longTab" class="tab-content">
+                <p class="pill-note">
+                    Long journey trains are shown based on the
+                    <strong>day of the week</strong> from your selected journey date.
+                </p>
+
+                <div class="search-row">
+                    <div class="field-group">
+                        <label for="longFrom">From</label>
+                        <select id="longFrom">
+                            <option value="ANY">Any</option>
+                            <option>Howrah</option>
+                            <option>Sealdah</option>
+                            <option>Kolkata</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="longTo">To</label>
+                        <select id="longTo">
+                            <option value="ANY">Any</option>
+                            <option>New Delhi</option>
+                            <option>Mumbai</option>
+                            <option>Chennai</option>
+                            <option>Bengaluru</option>
+                            <option>Hyderabad</option>
+                            <option>Guwahati</option>
+                        </select>
+                    </div>
+
+                    <div class="field-group">
+                        <label for="longDate">Journey Date</label>
+                        <input type="date" id="longDate">
+                    </div>
+
+                    <div class="field-group">
+                        <label>&nbsp;</label>
+                        <button class="btn-primary" id="btnSearchLong">
+                            📅 Show Trains
+                        </button>
+                    </div>
+                </div>
+
+                <div id="longResults" class="results-wrapper">
+                    <!-- Long journey results injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- BOOKING MODAL -->
+<div class="modal-backdrop" id="bookingModal">
+    <div class="modal-card">
+        <h3>Quick Booking</h3>
+        <p>You're trying to book:</p>
+        <div class="modal-train-name" id="modalTrainName"></div>
+        <div class="tiny-text">
+            On confirm you will be redirected to the booking page for this train.
+        </div>
+
+        <div class="modal-actions">
+            <button class="btn-outline" id="btnCloseModal">Cancel</button>
+            <button class="btn-confirm" id="btnConfirmModal">Confirm &amp; Continue</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ====== LOGIN CHECK FROM DJANGO ======
+    const isLoggedIn = {% if user.is_authenticated %}true{% else %}false{% endif %};
+
+    // ====== DUMMY DATA: LOCAL & METRO TRAINS (KEEP YOUR LIST, CAN EXTEND MORE) ======
+    const localTrains = [
+        { id: "L101", name: "Sealdah–Barasat Local", from: "Sealdah", to: "Barasat", departure: "05:30", arrival: "06:15", type: "Local" },
+        { id: "L102", name: "Sealdah–Barasat Local", from: "Sealdah", to: "Barasat", departure: "06:15", arrival: "07:00", type: "Local" },
+        { id: "L103", name: "Sealdah–Barasat Local", from: "Sealdah", to: "Barasat", departure: "07:30", arrival: "08:10", type: "Local" },
+        { id: "L104", name: "Barasat–Sealdah Local", from: "Barasat", to: "Sealdah", departure: "08:00", arrival: "08:45", type: "Local" },
+        { id: "L105", name: "Barasat–Sealdah Local", from: "Barasat", to: "Sealdah", departure: "09:15", arrival: "10:00", type: "Local" },
+        { id: "L106", name: "Bidhan Nagar–Sealdah Local", from: "Bidhan Nagar", to: "Sealdah", departure: "10:30", arrival: "10:50", type: "Local" },
+        { id: "L107", name: "Sealdah–Bidhan Nagar Local", from: "Sealdah", to: "Bidhan Nagar", departure: "12:15", arrival: "12:35", type: "Local" },
+        { id: "L108", name: "Sealdah–Ultadanga Local", from: "Sealdah", to: "Ultadanga", departure: "14:00", arrival: "14:20", type: "Local" },
+        { id: "L109", name: "Ultadanga–Sealdah Local", from: "Ultadanga", to: "Sealdah", departure: "16:10", arrival: "16:30", type: "Local" },
+        { id: "L110", name: "Sealdah–Barasat Local", from: "Sealdah", to: "Barasat", departure: "18:30", arrival: "19:15", type: "Local" },
+        { id: "L111", name: "Barasat–Sealdah Local", from: "Barasat", to: "Sealdah", departure: "20:15", arrival: "21:00", type: "Local" },
+        { id: "L112", name: "Sealdah–Barasat Night Local", from: "Sealdah", to: "Barasat", departure: "22:00", arrival: "22:45", type: "Local" },
+
+        { id: "M201", name: "Dum Dum–Noapara Metro", from: "Dum Dum", to: "Noapara", departure: "07:05", arrival: "07:20", type: "Metro" },
+        { id: "M202", name: "Noapara–Dum Dum Metro", from: "Noapara", to: "Dum Dum", departure: "07:30", arrival: "07:45", type: "Metro" },
+        { id: "M203", name: "Esplanade–Park Street Metro", from: "Esplanade", to: "Park Street", departure: "09:10", arrival: "09:15", type: "Metro" },
+        { id: "M204", name: "Park Street–Esplanade Metro", from: "Park Street", to: "Esplanade", departure: "09:25", arrival: "09:30", type: "Metro" },
+        { id: "M205", name: "Dum Dum–Esplanade Metro", from: "Dum Dum", to: "Esplanade", departure: "11:00", arrival: "11:20", type: "Metro" },
+        { id: "M206", name: "Esplanade–Dum Dum Metro", from: "Esplanade", to: "Dum Dum", departure: "17:30", arrival: "17:50", type: "Metro" },
+        { id: "M207", name: "Noapara–Esplanade Metro", from: "Noapara", to: "Esplanade", departure: "19:00", arrival: "19:25", type: "Metro" },
+        { id: "M208", name: "Esplanade–Noapara Metro", from: "Esplanade", to: "Noapara", departure: "21:00", arrival: "21:25", type: "Metro" }
+
+        // 👉 You can add more locals & metros here following same pattern
+    ];
+
+    // ====== DUMMY DATA: LONG JOURNEY TRAINS ======
+    const longTrains = [
+        { id: "12301", name: "Kolkata Rajdhani Express", from: "Howrah", to: "New Delhi", departure: "16:55", days: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] },
+        { id: "12302", name: "Howrah–New Delhi Superfast", from: "Howrah", to: "New Delhi", departure: "20:05", days: ["Sun", "Tue", "Thu"] },
+        { id: "12322", name: "Kolkata Mail", from: "Howrah", to: "Mumbai", departure: "21:30", days: ["Daily"] },
+        { id: "12321", name: "Mumbai–Howrah Mail", from: "Mumbai", to: "Howrah", departure: "19:45", days: ["Daily"] },
+        { id: "12510", name: "Sealdah–New Delhi Express", from: "Sealdah", to: "New Delhi", departure: "13:15", days: ["Mon", "Wed", "Fri"] },
+        { id: "12509", name: "New Delhi–Sealdah Express", from: "New Delhi", to: "Sealdah", departure: "19:40", days: ["Tue", "Thu", "Sat"] },
+        { id: "12841", name: "Coromandel Express", from: "Howrah", to: "Chennai", departure: "15:00", days: ["Daily"] },
+        { id: "12842", name: "Chennai–Howrah Coromandel", from: "Chennai", to: "Howrah", departure: "07:00", days: ["Daily"] },
+        { id: "12863", name: "Howrah–Yesvantpur Express", from: "Howrah", to: "Bengaluru", departure: "20:35", days: ["Tue", "Thu", "Sat"] },
+        { id: "12864", name: "Yesvantpur–Howrah Express", from: "Bengaluru", to: "Howrah", departure: "11:00", days: ["Wed", "Fri", "Sun"] },
+        { id: "12518", name: "Kolkata–Guwahati Superfast", from: "Kolkata", to: "Guwahati", departure: "21:45", days: ["Mon", "Wed", "Sat"] },
+        { id: "12519", name: "Guwahati–Kolkata Superfast", from: "Guwahati", to: "Kolkata", departure: "18:05", days: ["Tue", "Thu", "Sun"] },
+        { id: "12610", name: "Kolkata–Hyderabad Express", from: "Kolkata", to: "Hyderabad", departure: "12:25", days: ["Tue", "Fri"] },
+        { id: "12611", name: "Hyderabad–Kolkata Express", from: "Hyderabad", to: "Kolkata", departure: "15:30", days: ["Wed", "Sat"] }
+
+        // 👉 You can keep adding more long journey trains here
+    ];
+
+    // ====== TAB SWITCH LOGIC ======
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const tabContents = document.querySelectorAll(".tab-content");
+
+    tabButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+            const targetId = btn.dataset.tab;
+
+            tabButtons.forEach(b => b.classList.remove("active"));
+            tabContents.forEach(c => c.classList.remove("active"));
+
+            btn.classList.add("active");
+            document.getElementById(targetId).classList.add("active");
+        });
+    });
+
+    // ====== UTILS ======
+    function timeToMinutes(t) {
+        const [hh, mm] = t.split(":").map(Number);
+        return hh * 60 + mm;
+    }
+
+    function getCurrentTimeString() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, "0");
+        const mm = String(now.getMinutes()).padStart(2, "0");
+        return `${hh}:${mm}`;
+    }
+
+    function getDayName(dateStr) {
+        const date = new Date(dateStr);
+        if (isNaN(date)) return null;
+        const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+        return days[date.getDay()];
+    }
+
+    function estimateDuration(dep, arr) {
+        return timeToMinutes(arr) - timeToMinutes(dep);
+    }
+
+    // ====== LOCAL SEARCH ======
+    const localFromEl   = document.getElementById("localFrom");
+    const localToEl     = document.getElementById("localTo");
+    const localResultsEl = document.getElementById("localResults");
+    const btnSearchLocal = document.getElementById("btnSearchLocal");
+
+    function searchLocalTrains() {
+        const from = localFromEl.value;
+        const to   = localToEl.value;
+        const baseTime   = getCurrentTimeString();
+        const currentMins = timeToMinutes(baseTime);
+
+        const results = localTrains.filter(t => {
+            const depMins = timeToMinutes(t.departure);
+            const fromOk  = (from === "ANY") || (t.from === from);
+            const toOk    = (to === "ANY") || (t.to === to);
+            return fromOk && toOk && depMins >= currentMins;
+        });
+
+        renderLocalResults(results, baseTime);
+    }
+
+    function renderLocalResults(list, baseTime) {
+        localResultsEl.innerHTML = "";
+
+        if (list.length === 0) {
+            localResultsEl.innerHTML = `<div class="empty-text">
+                No local/metro trains found after <strong>${baseTime}</strong> for your selection.
+            </div>`;
+            return;
+        }
+
+        const today = new Date();
+        const yyyy  = today.getFullYear();
+        const mm    = String(today.getMonth() + 1).padStart(2, "0");
+        const dd    = String(today.getDate()).padStart(2, "0");
+        const todayStr = `${yyyy}-${mm}-${dd}`;
+
+        list.forEach(t => {
+            const card = document.createElement("div");
+            card.className = "train-card";
+            card.innerHTML = `
+                <div class="train-main">
+                    <div class="train-name">
+                        ${t.name}
+                        <span class="chip">${t.type}</span>
+                    </div>
+                    <div class="train-route">${t.from} → ${t.to}</div>
+                    <div class="train-meta">
+                        <span>Train ID: ${t.id}</span>
+                        <span>Approx. Duration: ~${estimateDuration(t.departure, t.arrival)} mins</span>
+                    </div>
+                </div>
+                <div class="time-block">
+                    <div>Departs</div>
+                    <strong>${t.departure}</strong>
+                    <div>Arrives ${t.arrival}</div>
+                    <div class="actions">
+                        <button class="btn-book"
+                            data-train-id="${t.id}"
+                            data-train-name="${t.name}"
+                            data-train-from="${t.from}"
+                            data-train-to="${t.to}"
+                            data-train-date="${todayStr}"
+                            data-train-time="${t.departure}">
+                            Book
+                        </button>
+                    </div>
+                </div>
+            `;
+            localResultsEl.appendChild(card);
+        });
+
+        attachBookHandlers();
+    }
+
+    // ====== LONG JOURNEY SEARCH ======
+    const longFromEl   = document.getElementById("longFrom");
+    const longToEl     = document.getElementById("longTo");
+    const longDateEl   = document.getElementById("longDate");
+    const longResultsEl = document.getElementById("longResults");
+    const btnSearchLong = document.getElementById("btnSearchLong");
+
+    function searchLongTrains() {
+        const from = longFromEl.value;
+        const to   = longToEl.value;
+        const date = longDateEl.value;
+
+        if (!date) {
+            longResultsEl.innerHTML = `<div class="empty-text">
+                Please select a <strong>journey date</strong> to see available long journey trains.
+            </div>`;
+            return;
+        }
+
+        const dayName = getDayName(date);
+        if (!dayName) {
+            longResultsEl.innerHTML = `<div class="empty-text">Invalid date selected.</div>`;
+            return;
+        }
+
+        const results = longTrains.filter(t => {
+            const fromOk = (from === "ANY") || (t.from === from);
+            const toOk   = (to === "ANY") || (t.to === to);
+            const dayOk  = t.days.includes("Daily") || t.days.includes(dayName);
+            return fromOk && toOk && dayOk;
+        });
+
+        renderLongResults(results, dayName, date);
+    }
+
+    function renderLongResults(list, dayName, dateStr) {
+        longResultsEl.innerHTML = "";
+
+        if (list.length === 0) {
+            longResultsEl.innerHTML = `<div class="empty-text">
+                No long journey trains available on <strong>${dayName}</strong> for this route.
+            </div>`;
+            return;
+        }
+
+        list.forEach(t => {
+            const activeDays = t.days.includes("Daily") ? "Daily" : t.days.join(", ");
+            const card = document.createElement("div");
+            card.className = "train-card";
+            card.innerHTML = `
+                <div class="train-main">
+                    <div class="train-name">${t.name}</div>
+                    <div class="train-route">${t.from} → ${t.to}</div>
+                    <div class="train-meta">
+                        <span>Train No: ${t.id}</span>
+                        <span>Runs: ${activeDays}</span>
+                        <span class="badge-day">Selected Day: ${dayName}</span>
+                    </div>
+                </div>
+                <div class="time-block">
+                    <div>Departure</div>
+                    <strong>${t.departure}</strong>
+                    <div class="actions">
+                        <button class="btn-book"
+                            data-train-id="${t.id}"
+                            data-train-name="${t.name}"
+                            data-train-from="${t.from}"
+                            data-train-to="${t.to}"
+                            data-train-date="${dateStr}"
+                            data-train-time="${t.departure}">
+                            Book
+                        </button>
+                    </div>
+                </div>
+            `;
+            longResultsEl.appendChild(card);
+        });
+
+        attachBookHandlers();
+    }
+
+    // ====== BOOKING MODAL & FLOW ======
+    const bookingModal   = document.getElementById("bookingModal");
+    const modalTrainName = document.getElementById("modalTrainName");
+    const btnCloseModal  = document.getElementById("btnCloseModal");
+    const btnConfirmModal = document.getElementById("btnConfirmModal");
+
+    let selectedTrain = null;  // ✅ global selected train object
+
+    function attachBookHandlers() {
+        const bookButtons = document.querySelectorAll(".btn-book");
+        bookButtons.forEach(btn => {
+            btn.onclick = () => {
+                const trainId   = btn.dataset.trainId;
+                const trainName = btn.dataset.trainName;
+
+                if (!isLoggedIn) {
+                    window.location.href = "/login/";
+                    return;
+                }
+
+                selectedTrain = {
+                    id:   trainId,
+                    name: trainName,
+                    from: btn.dataset.trainFrom,
+                    to:   btn.dataset.trainTo,
+                    date: btn.dataset.trainDate,
+                    time: btn.dataset.trainTime,
+                };
+
+                modalTrainName.textContent = `${selectedTrain.name} (${selectedTrain.id})`;
+                bookingModal.classList.add("show");
+            };
+        });
+    }
+
+    btnCloseModal.addEventListener("click", () => {
+        bookingModal.classList.remove("show");
+    });
+
+    btnConfirmModal.addEventListener("click", () => {
+        if (!selectedTrain) return;
+
+        const params = new URLSearchParams({
+            name: selectedTrain.name,
+            from: selectedTrain.from,
+            to:   selectedTrain.to,
+            date: selectedTrain.date,
+            time: selectedTrain.time,
+        });
+
+        const url = `/book-train/${encodeURIComponent(selectedTrain.id)}/?` + params.toString();
+        window.location.href = url;
+    });
+
+    bookingModal.addEventListener("click", (e) => {
+        if (e.target === bookingModal) {
+            bookingModal.classList.remove("show");
+        }
+    });
+
+    // ====== INIT ======
+    document.addEventListener("DOMContentLoaded", () => {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, "0");
+        const day = String(now.getDate()).padStart(2, "0");
+        const today = `${yyyy}-${month}-${day}`;
+
+        longDateEl.value = today;
+
+        searchLocalTrains();
+        searchLongTrains();
+    });
+
+    btnSearchLocal.addEventListener("click", searchLocalTrains);
+    btnSearchLong.addEventListener("click", searchLongTrains);
+
+    // ====== HANDLE REDIRECT FROM SEARCH PAGE (OPTIONAL) ======
+    document.addEventListener("DOMContentLoaded", () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const from = urlParams.get("from");
+        const to   = urlParams.get("to");
+        const date = urlParams.get("date");
+        const type = urlParams.get("type");
+
+        if (from) document.getElementById("localFrom").value = from;
+        if (to)   document.getElementById("localTo").value = to;
+        if (date) document.getElementById("longDate").value = date;
+
+        if (type === "metro") {
+            document.querySelector("[data-tab='localTab']").click();
+            searchLocalTrains();
+            return;
+        }
+
+        if (date) {
+            document.querySelector("[data-tab='longTab']").click();
+            searchLongTrains();
+        }
+    });
+    
+</script>
+
+{% endblock content %}

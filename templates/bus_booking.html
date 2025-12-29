@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+<title>Bus Booking — NatTrav</title>
+{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'bus.css' %}">
+
+<section class="page-wrapper">
+  <div class="page-card">
+
+    <h2>Bus Booking</h2>
+    <p class="subtitle">Search buses & continue to booking</p>
+
+    <form onsubmit="return false;" class="train-form">
+      <div class="form-row">
+        <label>From</label>
+        <input id="fromInput" type="text" placeholder="Kolkata / Siliguri">
+      </div>
+
+      <div class="form-row">
+        <label>To</label>
+        <input id="toInput" type="text" placeholder="Destination">
+      </div>
+
+      <div class="form-row">
+        <label>Bus Type</label>
+        <select id="busType">
+          <option value="ANY">Any</option>
+          <option>AC Sleeper</option>
+          <option>Non-AC Sleeper</option>
+          <option>AC Seater</option>
+          <option>Non-AC Seater</option>
+        </select>
+      </div>
+
+      <div class="form-row">
+        <label>Date</label>
+        <input id="busDate" type="date">
+      </div>
+
+      <button class="primary-btn" id="btnSearchBus">Search Bus</button>
+    </form>
+
+    <hr style="margin:20px 0; opacity:0.3;">
+    <div id="busResults"></div>
+
+  </div>
+</section>
+
+
+<script>
+const isLoggedIn = {% if user.is_authenticated %}true{% else %}false{% endif %};
+
+const buses = [
+  { id:"B101", name:"Kolkata → Digha AC Seater", from:"Kolkata", to:"Digha", time:"07:30", type:"AC Seater" },
+  { id:"B102", name:"Kolkata → Siliguri Sleeper", from:"Kolkata", to:"Siliguri", time:"21:00", type:"AC Sleeper" },
+  { id:"B103", name:"Barasat → Durgapur Non-AC", from:"Barasat", to:"Durgapur", time:"14:00", type:"Non-AC Seater" },
+  { id:"B104", name:"Dumdum → Burdwan AC", from:"Dumdum", to:"Burdwan", time:"18:15", type:"AC Seater" },
+  { id:"B105", name:"Kolkata → Bankura Sleeper", from:"Kolkata", to:"Bankura", time:"22:30", type:"AC Sleeper" },
+];
+
+function render(list) {
+  const res = document.getElementById("busResults");
+  res.innerHTML = "";
+
+  list.forEach(b => {
+    res.innerHTML += `
+      <div class="train-card" style="margin-bottom:14px;">
+        <h3>${b.name}</h3>
+        <small>${b.from} → ${b.to} • ${b.type}</small><br>
+        <strong style="font-size:18px">${b.time}</strong><br><br>
+
+        <button class="primary-btn"
+          data-id="${b.id}" data-name="${b.name}"
+          data-from="${b.from}" data-to="${b.to}"
+          data-type="${b.type}" data-time="${b.time}">
+          Book
+        </button>
+      </div>`;
+  });
+
+  attachBookEvents();
+}
+
+function attachBookEvents() {
+  document.querySelectorAll(".primary-btn[data-id]").forEach(btn => {
+    btn.onclick = () => {
+      if(!isLoggedIn) return window.location.href="/login/";
+
+      const date = document.getElementById("busDate").value;
+
+      const params = new URLSearchParams({
+        name: btn.dataset.name,
+        from: btn.dataset.from,
+        to: btn.dataset.to,
+        type: btn.dataset.type,
+        time: btn.dataset.time,
+        date: date
+      });
+
+      window.location.href = `/book-bus/${btn.dataset.id}/?${params.toString()}`;
+    };
+  });
+}
+
+document.getElementById("btnSearchBus").onclick = () => {
+  const from = document.getElementById("fromInput").value.toLowerCase();
+  const to = document.getElementById("toInput").value.toLowerCase();
+  const type = document.getElementById("busType").value;
+
+  const filtered = buses.filter(b =>
+    (from === "" || b.from.toLowerCase().includes(from)) &&
+    (to === "" || b.to.toLowerCase().includes(to)) &&
+    (type === "ANY" || b.type === type)
+  );
+
+  render(filtered);
+};
+
+render(buses);
+
+res.innerHTML += `
+  <div class="bus-card">
+    <div class="bus-info">
+      <h3>${b.name}</h3>
+      <small>${b.from} → ${b.to} • ${b.type}</small>
+    </div>
+
+    <div class="bus-meta">
+      <div class="bus-time">${b.time}</div>
+      <button class="primary-btn"
+        data-id="${b.id}" data-name="${b.name}"
+        data-from="${b.from}" data-to="${b.to}"
+        data-type="${b.type}" data-time="${b.time}">
+        Book
+      </button>
+    </div>
+  </div>`;
+
+
+</script>
+
+{% endblock %}

@@ -1,0 +1,331 @@
+
+/* 🔶 ORANGE ADVENTURE THEME */
+.page-wrapper {
+    padding: 60px 0;
+    display: flex;
+    justify-content: center;
+    background: linear-gradient(135deg, #2a2a2a, #6495a8, #1d003a);
+    margin-top: 100px;
+}
+
+.tour-container {
+    width: 90%;
+    max-width: 1400px;
+    display: flex;
+    gap: 30px;
+}
+
+/* SIDEBAR */
+.filter-box {
+    width: 260px;
+    background: #fff7ed;
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid #f0d3b3;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 120px;
+    height: fit-content;
+}
+
+.filter-box h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    font-weight: 700;
+    color: #a04f0e;
+}
+
+.filter-box label {
+    margin: 12px 0 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #9a5724;
+}
+
+.filter-box select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #dbb48e;
+    background: #ffffff;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.filter-box select:focus {
+    border-color: #be7328;
+}
+
+/* MAIN CONTAINER */
+.page-card {
+    flex: 1;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #edd4bb;
+    box-shadow: 0px 6px 18px rgba(0,0,0,0.06);
+}
+
+.page-card h2 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #a14f11;
+}
+
+.subtitle {
+    color: #9c623d;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+/* FORM */
+.tour-form {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.tour-form input,
+.tour-form select {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #d9b392;
+    background: #fff;
+}
+
+/* BUTTON */
+.primary-btn {
+    grid-column: span 4;
+    margin-top: 10px;
+    padding: 13px 22px;
+    background: #d6782b;
+    color: #fff9ef;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.primary-btn:hover {
+    background: #b55918;
+}
+
+/* RESULT CARDS */
+.tour-card {
+    display: flex;
+    background: linear-gradient(135deg, #000000, #1e0000, #000000);
+    padding: 18px;
+    margin-bottom: 20px;
+    border-radius: 14px;
+    border: 1px solid #f1d4b1;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.07);
+    gap: 18px;
+    transition: .25s;
+}
+
+.tour-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+.tour-img {
+    width: 170px;
+    height: 115px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.tour-info h3 {
+    font-size: 20px;
+    color: #b45a13;
+}
+
+.item-summary {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #895d33;
+}
+
+.item-points {
+    margin-top: 6px;
+    padding-left: 18px;
+    font-size: 12px;
+    color: #7b512c;
+}
+
+.tour-meta {
+    margin-left: auto;
+    text-align: right;
+}
+
+.tour-price {
+    font-size: 22px;
+    font-weight: 700;
+    color: #9c4d11;
+}
+
+.btn-book {
+    padding: 8px 16px;
+    background: #c66b1d;
+    color: #fff5e4;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-book:hover {
+    background: #9a4b0d;
+}
+
+/* SIDEBAR */
+.services-sidebar {
+    width: 260px;
+    background: linear-gradient(160deg, #050816 0%, #050816 40%, #091022 100%);
+    border-radius: 18px;
+    padding: 22px 20px 24px;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+    position: sticky;
+    top: 100px;
+    align-self: flex-start;
+}
+
+.sidebar-title {
+    color: #f9fafb;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.services-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.menu-link {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 12px;
+    color: #e5e7eb;
+    font-size: 15px;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: background 0.25s ease, transform 0.15s ease, color 0.25s ease;
+}
+
+.menu-link:hover {
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateX(2px);
+    color: #ffffff;
+}
+
+.menu-link.active {
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: #ffffff;
+}
+
+
+/* SIDEBAR */
+
+.sidebar-title {
+    color: #000000;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.services-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.menu-link {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 12px;
+    color: #5d0000ff;
+    font-size: 15px;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: background 0.25s ease, transform 0.15s ease, color 0.25s ease;
+}
+
+.menu-link:hover {
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateX(2px);
+    color: #a97f00ff;
+}
+
+.menu-link.active {
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: #ffffff;
+}
+
+
+/* ====== SHARED MODAL STYLES (TOURS) ====== */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.modal-backdrop.show {
+    display: flex;
+}
+
+.modal-card {
+    width: 360px;
+    max-width: 90%;
+    background: #fff7ed;
+    border-radius: 16px;
+    padding: 22px 20px 18px;
+    border: 1px solid #fed7aa;
+    box-shadow: 0 18px 40px rgba(0,0,0,0.45);
+    text-align: center;
+}
+
+.modal-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #9a4f16;
+    margin-bottom: 6px;
+}
+
+.modal-main-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.modal-sub-text {
+    font-size: 12px;
+    color: #4b5563;
+    margin-bottom: 18px;
+}
+
+.btn-modal-continue,
+.btn-modal-cancel {
+    padding: 9px 20px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 4px 6px;
+}
+
+.btn-modal-continue {
+    background: #d97706;
+    color: #fff7ed;
+}
+
+.btn-modal-cancel {
+    background: transparent;
+    border: 1px solid #9ca3af;
+    color: #111827;
+}

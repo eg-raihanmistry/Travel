@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}
+<title>Package Request Submitted — NatTrav</title>
+{% endblock %}
+
+{% block content %}
+<style>
+.pkg-succ-wrap {
+  margin-top: 100px;
+    padding:70px 16px 40px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:radial-gradient(circle at top,#0f172a,#020617);
+}
+
+.pkg-succ-card {
+    max-width:580px;
+    width:100%;
+    background:linear-gradient(135deg,#ecfdf5,#eff6ff);
+    border-radius:20px;
+    padding:26px 26px 30px;
+    box-shadow:0 22px 60px rgba(0,0,0,0.6);
+    border:1px solid rgba(191,219,254,0.9);
+    text-align:center;
+}
+
+.pkg-succ-badge {
+    display:inline-block;
+    padding:6px 16px;
+    border-radius:999px;
+    background:#dcfce7;
+    color:#166534;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+}
+
+.pkg-succ-id {
+    margin:10px 0 6px;
+    font-size:14px;
+    letter-spacing:0.25em;
+    font-weight:700;
+    color:#0f766e;
+}
+
+.pkg-succ-summary {
+    margin-top:16px;
+    text-align:left;
+    font-size:14px;
+    color:#374151;
+}
+
+.pkg-succ-row {
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:6px;
+}
+
+.pkg-succ-label {
+    font-weight:600;
+}
+
+.pkg-succ-btn {
+    margin-top:20px;
+    padding:11px 26px;
+    border-radius:999px;
+    border:none;
+    cursor:pointer;
+    background:linear-gradient(135deg,#2563eb,#4f46e5);
+    color:#e5edff;
+    font-weight:600;
+    font-size:14px;
+}
+</style>
+
+<section class="pkg-succ-wrap">
+  <div class="pkg-succ-card">
+    <span class="pkg-succ-badge">Request received</span>
+    <h2 style="margin-top:10px;color:#0f172a;">Thank you, {{ booking.full_name }}!</h2>
+    <p style="color:red;">Your booking request for <strong>{{ booking.package_name }}</strong> has been submitted.</p>
+
+    <p class="pkg-succ-id">ID {{ booking.booking_id }}</p>
+
+    <div class="pkg-succ-summary">
+      <div class="pkg-succ-row">
+        <span class="pkg-succ-label">Start Date</span>
+        <span>{{ booking.start_date }}</span>
+      </div>
+      <div class="pkg-succ-row">
+        <span class="pkg-succ-label">Travellers</span>
+        <span>{{ booking.travellers }}</span>
+      </div>
+      <div class="pkg-succ-row">
+        <span class="pkg-succ-label">Departure City</span>
+        <span>{{ booking.departure_city }}</span>
+      </div>
+      <div class="pkg-succ-row">
+        <span class="pkg-succ-label">Contact</span>
+        <span>{{ booking.phone }} · {{ booking.email }}</span>
+      </div>
+    </div>
+
+    <button class="pkg-succ-btn"
+            onclick="window.location.href='{% url 'holiday' %}'">
+      Back to Holiday Packages
+    </button>
+  </div>
+</section>
+{% endblock %}

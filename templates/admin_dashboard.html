@@ -1,0 +1,316 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard — NatTrav</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+
+        /* ======== GLOBAL ======== */
+body {
+    background: linear-gradient(135deg, #043d00ff, #010f34ff);
+    font-family: "Poppins", sans-serif;
+    color: #fff;
+}
+
+h1 {
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+/* ======== GLASS CARD BOX ======== */
+.card-box {
+    padding: 25px;
+    border-radius: 18px;
+    backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+    transition: transform .4s ease, box-shadow .4s ease, background .4s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* Animated glass light sweep */
+.card-box::before {
+    content: "";
+    position: absolute;
+    top: -100%;
+    left: -100%;
+    width: 250%;
+    height: 250%;
+    background: linear-gradient(
+        120deg,
+        rgba(255,255,255,0.0) 0%,
+        rgba(255,255,255,0.22) 50%,
+        rgba(255,255,255,0.0) 100%
+    );
+    transform: rotate(25deg);
+    transition: .6s;
+    opacity: 0;
+}
+
+.card-box:hover::before {
+    top: 100%;
+    left: 100%;
+    opacity: 1;
+}
+
+.card-box:hover {
+    transform: translateY(-10px) scale(1.03);
+    background: rgba(255,255,255,0.18);
+    box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+}
+
+.card-box h3 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.card-box p {
+    margin: 0;
+    font-size: 1.05rem;
+    opacity: 0.9;
+}
+
+/* ======== SECTION TITLES ======== */
+.section-title {
+    margin-top: 50px;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #c7d4ff;
+}
+
+/* ======== GLASS BUTTONS ======== */
+.btn-dashboard {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    border-radius: 12px !important;
+    backdrop-filter: blur(8px);
+    background: rgba(255,255,255,0.12) !important;
+    border: 1px solid rgba(255,255,255,0.18) !important;
+    transition: .35s ease;
+    font-weight: 600;
+    color: #fff !important;
+}
+
+.btn-dashboard:hover {
+    transform: translateY(-6px);
+    background: rgba(255,255,255,0.20) !important;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+}
+
+/* ======== RESPONSIVE ======== */
+@media (max-width: 768px) {
+    .card-box h3 {
+        font-size: 1.7rem;
+    }
+}
+
+    </style>
+</head>
+
+<body>
+
+<div class="container py-5">
+
+    <h1 class="text-center mb-4">📊 NatTrav Admin Dashboard</h1>
+<div class="d-flex justify-content-end align-items-center gap-3 mb-4">
+
+    <a href="{% url 'admin:index' %}" class="btn btn-success px-4 fw-semibold">
+        <i class="bi bi-house-door-fill me-1"></i> Admin Home
+    </a>
+
+    <a href="{% url 'home' %}" class="btn btn-primary px-4 fw-semibold">
+        <i class="bi bi-house-door-fill me-1"></i> NatTrav
+    </a>
+
+    <a href="/admin/logout/" class="btn btn-danger px-4 fw-semibold">
+        <i class="bi bi-box-arrow-right me-1"></i> Logout
+    </a>
+
+</div>
+
+    <!-- Stats Row -->
+    <div class="row text-center">
+
+        <div class="col-md-3 mb-4">
+            <div class="card-box">
+                <h3>{{ booking_total }}</h3>
+                <p>Total Bookings</p>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card-box">
+                <h3>{{ user_count }}</h3>
+                <p>Registered Users</p>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card-box">
+                <h3>{{ train_count }}</h3>
+                <p>Total Trains</p>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card-box">
+                <h3>{{ taxi_count }}</h3>
+                <p>Total Taxi</p>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card-box">
+                <h3>{{ flight_count }}</h3>
+                <p>Total Flight</p>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card-box">
+                <h3>{{ ship_count }}</h3>
+                <p>Total Ship</p>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card-box">
+                <h3>{{ hotel_count }}</h3>
+                <p>Total Hotel</p>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card-box">
+                <h3>{{ package_count }}</h3>
+                <p>Total Holiday Packages</p>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card-box">
+                <h3>{{ visa_count }}</h3>
+                <p>Total Visa Assistance</p>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card-box">
+                <h3>{{ tour_count }}</h3>
+                <p>Total Tours & Activities</p>
+            </div>
+        </div>
+
+        <div class="col-md-3 mb-4">
+            <div class="card-box">
+                <h3>{{ guides_count }}</h3>
+                <p>Total Tour Guides</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Catalogue Section -->
+    <div class="section-title">📘 Add / Manage Catalogue</div>
+    <div class="row">
+
+        <div class="col-md-3">
+            <a href="/admin/nattrav/train/" class="btn btn-primary btn-dashboard">Add Train</a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/admin/nattrav/bus/" class="btn btn-primary btn-dashboard">Add Bus</a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/admin/nattrav/taxi/" class="btn btn-primary btn-dashboard">Add Taxi</a>
+        </div>
+
+        <div class="col-md-3 mt-3">
+            <a href="/admin/nattrav/flight/" class="btn btn-primary btn-dashboard">Add Flight</a>
+        </div>
+
+        <div class="col-md-3 mt-3">
+            <a href="/admin/nattrav/ship/" class="btn btn-primary btn-dashboard">Add Ship</a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/admin/nattrav/hotel/" class="btn btn-primary btn-dashboard">Add Hotel</a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/admin/nattrav/package/" class="btn btn-primary btn-dashboard">Add Holiday Packages</a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/admin/nattrav/visa/" class="btn btn-primary btn-dashboard">Add Visa Assistance</a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/admin/nattrav/tour/" class="btn btn-primary btn-dashboard">Add Tours & Activities</a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/admin/nattrav/guide/" class="btn btn-primary btn-dashboard">Add Tour Guides</a>
+        </div>
+
+    </div>
+
+    <!-- Bookings Section -->
+    <div class="section-title">🧾 Manage Bookings</div>
+    <div class="row">
+
+        <div class="col-md-3">
+            <a href="/admin/nattrav/trainbooking/" class="btn btn-success btn-dashboard">Train Bookings</a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/admin/nattrav/busbooking/" class="btn btn-success btn-dashboard">Bus Bookings</a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/admin/nattrav/taxibooking/" class="btn btn-success btn-dashboard">Taxi Bookings</a>
+        </div>
+
+        <div class="col-md-3">
+            <a href="/admin/nattrav/hotelbooking/" class="btn btn-success btn-dashboard">Hotel Bookings</a>
+        </div>
+
+        <div class="col-md-3 mt-3">
+            <a href="/admin/nattrav/flightbooking/" class="btn btn-success btn-dashboard">Flight Bookings</a>
+        </div>
+
+        <div class="col-md-3 mt-3">
+            <a href="/admin/nattrav/packagebooking/" class="btn btn-success btn-dashboard">Package Bookings</a>
+        </div>
+
+        <div class="col-md-3 mt-3">
+            <a href="/admin/nattrav/visabooking/" class="btn btn-success btn-dashboard">Visa Applications</a>
+        </div>
+
+        <div class="col-md-3 mt-3">
+            <a href="/admin/nattrav/tourbooking/" class="btn btn-success btn-dashboard">Tour Bookings</a>
+        </div>
+
+        <div class="col-md-3 mt-3">
+            <a href="/admin/nattrav/guidebooking/" class="btn btn-success btn-dashboard">Guide Bookings</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

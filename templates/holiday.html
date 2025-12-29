@@ -1,0 +1,434 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+<title>Holiday Packages — NatTrav</title>
+{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'holiday.css' %}">
+
+<section class="page-wrapper">
+  <div class="package-container">
+
+    <!-- SIDEBAR -->
+    <aside class="filter-box">
+      <h3>Filters</h3>
+
+      <label>Trip Type</label>
+      <select id="filterType">
+        <option value="ALL">All</option>
+        <option value="Couple">Couple</option>
+        <option value="Family">Family</option>
+        <option value="Adventure">Adventure</option>
+        <option value="Group">Group</option>
+        <option value="Honeymoon">Honeymoon</option>
+        <option value="International">International</option>
+      </select>
+
+      <label>Budget</label>
+      <select id="filterBudget">
+        <option value="ALL">All</option>
+        <option value="LOW">Below ₹15,000</option>
+        <option value="MID">₹15,000 - ₹45,000</option>
+        <option value="HIGH">₹45,000+</option>
+      </select>
+
+      <h2 class="sidebar-title">Services</h2>
+      <nav class="services-menu">
+          <a href="{% url 'hotels' %}" class="menu-link">Hotels</a>
+          <a href="{% url 'holiday' %}" class="menu-link active">Holiday Packages</a>
+          <a href="{% url 'visa' %}" class="menu-link">Visa Assistance</a>
+          <a href="{% url 'tours' %}" class="menu-link">Tours &amp; Activities</a>
+          <a href="{% url 'guides' %}" class="menu-link">Tour Guides</a>
+      </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="page-card">
+      <h2>Holiday Packages</h2>
+      <p class="subtitle">Curated India & International trips with stays, transfers & activities.</p>
+
+      <form class="package-form" onsubmit="return false;">
+        <div class="form-row">
+          <label>Destination</label>
+          <input id="pkgDestination" type="text" placeholder="Goa / Dubai / Kerala / Thailand">
+        </div>
+
+        <div class="form-row">
+          <label>Days</label>
+          <select id="pkgDays">
+            <option value="ALL">Any</option>
+            <option value="3">Up to 3 Days</option>
+            <option value="5">4–6 Days</option>
+            <option value="7">7+ Days</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label>Trip Type</label>
+          <select id="pkgType">
+            <option value="ALL">Any</option>
+            <option value="Couple">Couple</option>
+            <option value="Family">Family</option>
+            <option value="Adventure">Adventure</option>
+            <option value="Group">Group</option>
+            <option value="Honeymoon">Honeymoon</option>
+            <option value="International">International</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label>Budget</label>
+          <select id="pkgBudget">
+            <option value="ALL">Any</option>
+            <option value="LOW">Below ₹15,000</option>
+            <option value="MID">₹15,000 - ₹45,000</option>
+            <option value="HIGH">₹45,000+</option>
+          </select>
+        </div>
+
+        <button class="primary-btn" id="btnSearchPkg">Search Packages</button>
+      </form>
+
+      <hr style="opacity:0.2;margin:20px 0;">
+
+      <div id="packageResults"></div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===================== BOOKING MODAL ===================== -->
+<div class="modal-backdrop" id="bookingModal">
+  <div class="modal-card">
+      <h3>Confirm Package Booking</h3>
+      <p id="modalPackageName" class="hotel-modal-name"></p>
+
+      <button class="btn-modal-continue" id="btnConfirmModal">Continue</button>
+      <button class="btn-modal-cancel" id="btnCloseModal">Cancel</button>
+  </div>
+</div>
+
+
+<script>
+const isLoggedIn = {% if user.is_authenticated %}true{% else %}false{% endif %};
+
+
+/* ===================== ALL PACKAGE DATA ===================== */
+let packages = [
+
+  // (Your original 10 packages remain unchanged)
+
+  // ---------------- NEW PACKAGES (MIXED) ----------------
+
+  {
+    id:"PK42",
+    name:"Kedarnath & Badrinath Pilgrimage 6D/5N",
+    city:"Haridwar",
+    country:"India",
+    days:6,
+    type:"Family",
+    price:18999,
+    img:"{% static "img/kedarnath.jpeg" %}",
+    summary:"Uttarakhand Char-Dham style spiritual trip.",
+    features:[
+      "Haridwar, Guptkashi, Kedarnath & Badrinath",
+      "Temple darshan and guided transport",
+      "Stay + breakfast + transfers"
+    ]
+  },
+
+  {
+    id:"PK43",
+    name:"Kanyakumari–Rameshwaram–Madurai Circuit 5D/4N",
+    city:"Madurai",
+    country:"India",
+    days:5,
+    type:"Family",
+    price:23999,
+    img:"{% static "img/madurai.jpg" %}",
+    summary:"Southern cultural & temple route.",
+    features:[
+      "Madurai, Rameshwaram & Kanyakumari",
+      "Breakfast + transfers",
+      "Temple visits & beach sunset"
+    ]
+  },
+
+  {
+    id:"PK44",
+    name:"Gokarna + Murudeshwar Beach Retreat 4D/3N",
+    city:"Gokarna",
+    country:"India",
+    days:4,
+    type:"Adventure",
+    price:12999,
+    img:"{% static "img/Gokarna.jpeg" %}",
+    summary:"Beach trek + temples + scenic coastline.",
+    features:[
+      "Beach trek",
+      "Murudeshwar temple",
+      "Stay + breakfast"
+    ]
+  },
+
+  {
+    id:"PK45",
+    name:"Auli Snow & Skiing Trip 5D/4N",
+    city:"Auli",
+    country:"India",
+    days:5,
+    type:"Adventure",
+    price:27999,
+    img:"{% static "img/sikim.jpg" %}",
+    summary:"Ski slopes, cable car rides & Himalayan scenery.",
+    features:[
+      "Ski training add-on",
+      "Joshimath stay + cable car",
+      "Breakfast + transfers"
+    ]
+  },
+
+  {
+    id:"PK46",
+    name:"Ladakh Pangong + Nubra 6D/5N",
+    city:"Leh",
+    country:"India",
+    days:6,
+    type:"Adventure",
+    price:34999,
+    img:"{% static "img/ladak.jpeg" %}",
+    summary:"Himalayan passes, monasteries & lakes.",
+    features:[
+      "Leh, Nubra, Pangong",
+      "Breakfast + airport pickup",
+      "Camel ride"
+    ]
+  },
+
+  {
+    id:"PK67",
+    name:"Maldives Water Villa Luxury 5D/4N",
+    city:"Male",
+    country:"Maldives",
+    days:5,
+    type:"Honeymoon",
+    price:119999,
+    img:"{% static "img/maldiv.jpg" %}",
+    summary:"Private villa with ocean access.",
+    features:[
+      "Overwater villa stay",
+      "Transfers + meals",
+      "Candlelight dinner"
+    ]
+  },
+
+  {
+    id:"PK60",
+    name:"Vietnam Hanoi + Ha Long Bay Cruise 6D/5N",
+    city:"Hanoi",
+    country:"Vietnam",
+    days:6,
+    type:"International",
+    price:46999,
+    img:"{% static "img/vietnam.jpg" %}",
+    summary:"Ocean cruise + temples + city culture.",
+    features:[
+      "Ha Long cruise stay",
+      "Airport transfers",
+      "Breakfast + optional water show"
+    ]
+  },
+
+  {
+    id:"PK63",
+    name:"Egypt Cairo + Pyramids + Nile Cruise 8D/7N",
+    city:"Cairo",
+    country:"Egypt",
+    days:8,
+    type:"International",
+    price:149999,
+    img:"{% static "img/egypt.jpg" %}",
+    summary:"Ancient wonders + cruise + desert.",
+    features:[
+      "Nile cruise cabins",
+      "Pyramids + Sphinx",
+      "Domestic flights"
+    ]
+  },
+
+  {
+    id:"PK64",
+    name:"Turkey Istanbul + Cappadocia Hot Air Balloon 6D/5N",
+    city:"Istanbul",
+    country:"Turkey",
+    days:6,
+    type:"International",
+    price:79999,
+    img:"{% static "img/turkey.jpg" %}",
+    summary:"City culture + caves + balloon rides.",
+    features:[
+      "Hot air balloon",
+      "Breakfast + transfers",
+      "2-city hotel stay"
+    ]
+  },
+
+  {
+    id:"PK69",
+    name:"Bora Bora French Polynesia Luxury 7D/6N",
+    city:"Bora Bora",
+    country:"French Polynesia",
+    days:7,
+    type:"Honeymoon",
+    price:229999,
+    img:"{% static "img/bora.jpg" %}",
+    summary:"Overwater villas + lagoon paradise.",
+    features:[
+      "Luxury resort stay",
+      "Lagoon snorkeling",
+      "Private beach"
+    ]
+  }
+
+];
+
+
+// ===================== RENDER CARDS =====================
+function renderPackages(list) {
+  const res = document.getElementById("packageResults");
+  res.innerHTML = "";
+
+  if (!list.length) return res.innerHTML = "<p>No packages found.</p>";
+
+  list.forEach(p => {
+    const featureHtml = p.features.map(f => `<li>${f}</li>`).join("");
+
+    res.innerHTML += `
+      <div class="package-card">
+        <img src="${p.img}" class="package-img">
+
+        <div class="package-info">
+          <h3>${p.name}</h3>
+          <small>${p.city}, ${p.country} • ${p.days} Days • ${p.type}</small>
+          <p class="item-summary">${p.summary}</p>
+          <ul class="item-points">${featureHtml}</ul>
+        </div>
+
+        <div class="package-meta">
+          <div class="package-price">₹${p.price}</div>
+          <button class="btn-book" data-pkg-id="${p.id}" data-pkg-name="${p.name}">
+            Book Package
+          </button>
+        </div>
+      </div>`;
+  });
+
+  attachBookButtons();
+}
+
+
+// ===================== BOOK BUTTON =====================
+let selectedPackage = null;
+const modal = document.getElementById("bookingModal");
+
+function attachBookButtons() {
+  document.querySelectorAll(".btn-book").forEach(btn => {
+    btn.onclick = () => {
+      if (!isLoggedIn) {
+        window.location.href = "/login/";
+        return;
+      }
+
+      selectedPackage = btn.dataset.pkgId;
+      document.getElementById("modalPackageName").textContent = btn.dataset.pkgName;
+      modal.classList.add("show");
+    };
+  });
+}
+
+document.getElementById("btnCloseModal").onclick = () => modal.classList.remove("show");
+
+document.getElementById("btnConfirmModal").onclick = () => {
+  if (!selectedPackage) return;
+
+  const name = document.getElementById("modalPackageName").textContent;
+  const url = `/holiday/booking/?id=${selectedPackage}&name=${encodeURIComponent(name)}`;
+  window.location.href = url;
+};
+
+
+// ===================== FILTERING =====================
+function filterPackages() {
+  const dest = document.getElementById("pkgDestination").value.trim().toLowerCase();
+  const dayFilter = document.getElementById("pkgDays").value;
+  const typeFilter = document.getElementById("pkgType").value;
+  const budgetFilter = document.getElementById("pkgBudget").value;
+  const sideType = document.getElementById("filterType").value;
+  const sideBudget = document.getElementById("filterBudget").value;
+
+  let result = packages;
+
+  if (dest) {
+    result = result.filter(p =>
+      p.city.toLowerCase().includes(dest) ||
+      p.name.toLowerCase().includes(dest) ||
+      p.country.toLowerCase().includes(dest)
+    );
+  }
+
+  if (dayFilter !== "ALL") {
+    result = result.filter(p =>
+      dayFilter === "3" ? p.days <= 3 :
+      dayFilter === "5" ? (p.days >= 4 && p.days <= 6) :
+      p.days >= 7
+    );
+  }
+
+  const typeToApply =
+    typeFilter !== "ALL" ? typeFilter :
+    sideType !== "ALL" ? sideType : "ALL";
+
+  if (typeToApply !== "ALL") {
+    result = result.filter(p =>
+      typeToApply === "International"
+        ? p.country !== "India"
+        : p.type === typeToApply
+    );
+  }
+
+  const budgetToApply =
+    budgetFilter !== "ALL" ? budgetFilter :
+    sideBudget !== "ALL" ? sideBudget : "ALL";
+
+  if (budgetToApply !== "ALL") {
+    result = result.filter(p =>
+      budgetToApply === "LOW" ? p.price < 15000 :
+      budgetToApply === "MID" ? (p.price >= 15000 && p.price <= 45000) :
+      p.price > 45000
+    );
+  }
+
+  renderPackages(result);
+}
+
+
+// ===================== INIT LOAD =====================
+filterPackages();
+
+document.getElementById("btnSearchPkg").onclick = filterPackages;
+document.getElementById("filterType").onchange = filterPackages;
+document.getElementById("filterBudget").onchange = filterPackages;
+document.getElementById("pkgDays").onchange = filterPackages;
+document.getElementById("pkgType").onchange = filterPackages;
+document.getElementById("pkgBudget").onchange = filterPackages;
+
+
+
+</script>
+
+{% endblock %}

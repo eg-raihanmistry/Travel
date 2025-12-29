@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}
+<title>Train Booking Confirmed — NatTrav</title>
+{% endblock %}
+
+{% block content %}
+<style>
+.page-wrapper {
+  margin-top: 100px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#020617;
+}
+.form-card {
+    width: 520px;
+    background:#0f172a;
+    color:#e5e7eb;
+    padding:24px 26px;
+    border-radius:16px;
+    box-shadow:0 18px 50px rgba(0,0,0,0.6);
+}
+.form-card h2 {
+    margin-bottom:8px;
+}
+.form-card p {
+    margin:4px 0;
+}
+.form-card button {
+    margin-top:16px;
+    padding:10px 20px;
+    border-radius:999px;
+    border:none;
+    background:#22c55e;
+    color:#022c22;
+    font-weight:600;
+    cursor:pointer;
+}
+.form-card button:hover {
+    filter:brightness(1.05);
+}
+</style>
+
+<section class="page-wrapper">
+  <div class="form-card">
+    <h2>Booking Confirmed 🎉</h2>
+
+    <p>Train: <b>{{ booking.train_name }}</b></p>
+    <p>Booking ID: <b>{{ booking.booking_id }}</b></p>
+    <p>Date: {{ booking.journey_date }}</p>
+    <p>Travellers: {{ booking.travellers }}</p>
+    <p>From: {{ booking.from_place }}</p>
+    <p>To: {{ booking.to_place }}</p>
+
+    <button onclick="window.location.href='/bookings/'">View All Bookings</button>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,353 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+<title>Hotels — NatTrav</title>
+{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'hotel.css' %}">
+
+<section class="page-wrapper">
+  <div class="hotel-container">
+
+    <!-- ⭐ FILTER SIDEBAR -->
+    <aside class="filter-box">
+      <h3>Filters</h3>
+
+      <label>Price Range</label>
+      <select id="filterPrice">
+        <option value="ALL">All</option>
+        <option value="BUDGET">Below ₹3000</option>
+        <option value="MID">₹3000 - ₹8000</option>
+        <option value="LUXURY">₹8000+</option>
+      </select>
+
+      <label>Star Rating</label>
+      <select id="filterRating">
+        <option value="ALL">All</option>
+        <option value="5">⭐⭐⭐⭐⭐</option>
+        <option value="4">⭐⭐⭐⭐</option>
+        <option value="3">⭐⭐⭐</option>
+      </select>
+
+      <h2 class="sidebar-title">Services</h2>
+      <nav class="services-menu">
+        <a href="{% url 'hotels' %}" class="menu-link active">Hotels</a>
+        <a href="{% url 'holiday' %}" class="menu-link">Holiday Packages</a>
+        <a href="{% url 'visa' %}" class="menu-link">Visa Assistance</a>
+        <a href="{% url 'tours' %}" class="menu-link">Tours & Activities</a>
+        <a href="{% url 'guides' %}" class="menu-link">Tour Guides</a>
+      </nav>
+    </aside>
+
+    <!-- 🔍 MAIN CONTENT -->
+    <div class="page-card">
+      <h2>Hotel Booking</h2>
+      <p class="subtitle">Showing top 10 hotels • Search by city for more options.</p>
+
+      <form class="hotel-form" onsubmit="return false;">
+        <div class="form-row">
+          <label>Destination (City)</label>
+          <input id="destination" type="text" placeholder="Kolkata / Mumbai / Goa / Dubai">
+        </div>
+
+        <div class="form-row">
+          <label>Check-In</label>
+          <input id="checkIn" type="date">
+        </div>
+
+        <div class="form-row">
+          <label>Check-Out</label>
+          <input id="checkOut" type="date">
+        </div>
+
+        <div class="form-row">
+          <label>Guests</label>
+          <select id="guests">
+            <option value="1 Adult">1 Adult</option>
+            <option value="2 Adults">2 Adults</option>
+            <option value="Family (4+)">Family (4+)</option>
+          </select>
+        </div>
+
+        <button class="primary-btn" id="btnSearchHotel">Search Hotels</button>
+      </form>
+
+      <hr style="opacity:0.2;margin:20px 0;">
+
+      <div id="hotelResults"></div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- 🧊 BOOKING CONFIRM MODAL -->
+<div class="modal-backdrop" id="bookingModal">
+  <div class="modal-card">
+      <h3 style="color:#5b442e; font-size: 16px; font-weight: 700;">Confirm Hotel Booking</h3>
+      <p id="modalHotelName" style="color:#5b442e; font-size: 16px; font-weight: 700;"></p>
+
+      <button id="btnConfirmModal" style="padding: 8px 16px; background: #7b5c33; color: #fcebd2; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
+        Continue
+      </button>
+
+      <button id="btnCloseModal" style="padding: 8px 16px; background: #7b5c33; color: #fcebd2; border: none; border-radius: 8px; cursor: pointer; font-weight: 600;">
+        Cancel
+      </button>
+  </div>
+</div>
+
+<script>
+const isLoggedIn = {% if user.is_authenticated %}true{% else %}false{% endif %};
+
+// Base URL for final redirect
+// /hotels/<hotel_id>/booking/
+const bookingBase = "/hotels/";
+
+// =====================
+// 🏨 FULL HOTEL LIST (ALL 52 HOTELS — UNCHANGED)
+// =====================
+const hotels = [
+  { id:"H001", name:"The Oberoi Grand", city:"Kolkata", price:6800, rating:5,     img:"{% static 'img/obroi.jpg' %}", type:"Luxury" },
+  { id:"H002", name:"Park Street Inn", city:"Kolkata", price:3200, rating:4,  img:"{% static 'img/ParkStreet.jpg' %}",  type:"Business" },
+  { id:"H003", name:"Marine View Hotel", city:"Mumbai", price:9500, rating:5,  img:"{% static 'img/marine.jpg' %}", type:"Premium" },
+  { id:"H004", name:"City Link Residency", city:"Mumbai", price:4100, rating:4,  img:"{% static 'img/City Link Residency.jpg' %}", type:"Business" },
+  { id:"H005", name:"Connaught Place Suites", city:"Delhi", price:7200, rating:5,  img:"{% static 'img/connaught.jpg' %}", type:"Luxury" },
+  { id:"H006", name:"Delhi Central Inn", city:"Delhi", price:2900, rating:3,  img:"{% static 'img/Delhi Central Inn.jpg' %}", type:"Budget" },
+  { id:"H007", name:"Tech Park Hotel", city:"Bengaluru", price:5400, rating:4,  img:"{% static 'img/pinkcity.jpg' %}", type:"Business" },
+  { id:"H008", name:"Garden City Stay", city:"Bengaluru", price:3100, rating:4,  img:"{% static 'img/Garden City Stay.jpg' %}", type:"Boutique" },
+  { id:"H009", name:"Marina Bay Residency", city:"Chennai", price:4800, rating:4,  img:"{% static 'img/Marina Bay Residency.jpg' %}", type:"Business" },
+  { id:"H010", name:"Temple View Lodge", city:"Chennai", price:2600, rating:3,  img:"{% static 'img/Temple View Lodge.jpg' %}", type:"Budget" },
+  { id:"H011", name:"Charminar Palace", city:"Hyderabad", price:5500, rating:4,  img:"{% static 'img/Charminar Palace.jpg' %}", type:"Premium" },
+  { id:"H012", name:"HiTech City Stay", city:"Hyderabad", price:3700, rating:4, img:"{% static 'img/HiTech City Stay.jpg' %}", type:"Business" },
+  { id:"H013", name:"Sea View Resort", city:"Goa", price:6200, rating:5,  img:"{% static 'img/Sea View Resort.jpg' %}", type:"Resort" },
+  { id:"H014", name:"Calangute Beach Inn", city:"Goa", price:3500, rating:4,  img:"{% static 'img/Calangute Beach Inn.jpg' %}", type:"Resort" },
+  { id:"H015", name:"Pink City Palace", city:"Jaipur", price:5800, rating:5, img:"{% static 'img/Pink City Palace.jpg' %}", type:"Heritage" },
+  { id:"H016", name:"Jaipur City Residency", city:"Jaipur", price:2800, rating:3,  img:"{% static 'img/Jaipur City Residency.jpg' %}", type:"Budget" },
+  { id:"H017", name:"Backwater Retreat", city:"Kochi", price:5200, rating:4,  img:"{% static 'img/Backwater Retreat.jpg' %}",type:"Resort" },
+  { id:"H018", name:"Fort Kochi Stay", city:"Kochi", price:3000, rating:4,  img:"{% static 'img/Fort Kochi Stay.jpg' %}", type:"Boutique" },
+  { id:"H019", name:"Skyline Hotel", city:"Pune", price:4300, rating:4,  img:"{% static 'img/Skyline Hotel.jpg' %}", type:"Business" },
+  { id:"H020", name:"Pune Central Inn", city:"Pune", price:2700, rating:3,  img:"{% static 'img/Pune Central Inn.jpg' %}", type:"Budget" },
+  { id:"H021", name:"Sabarmati Riverside Hotel", city:"Ahmedabad", price:3900, rating:4,  img:"{% static 'img/Sabarmati Riverside Hotel.jpg' %}", type:"Business" },
+  { id:"H022", name:"Ahmedabad Express Inn", city:"Ahmedabad", price:2500, rating:3,  img:"{% static 'img/Ahmedabad Express Inn.jpg' %}", type:"Budget" },
+  { id:"H023", name:"Lake View Retreat", city:"Udaipur", price:7600, rating:5,  img:"{% static 'img/Lake View Retreat.jpg' %}", type:"Luxury" },
+  { id:"H024", name:"City Palace Residency", city:"Udaipur", price:3600, rating:4, img:"{% static 'img/City Palace Residency.jpg' %}", type:"Boutique" },
+  { id:"H025", name:"Mall Road Heights", city:"Manali", price:4200, rating:4,  img:"{% static 'img/Mall Road Heights.jpg' %}", type:"Mountain" },
+  { id:"H026", name:"Snow View Lodge", city:"Manali", price:3100, rating:4,  img:"{% static 'img/Snow View Lodge.jpg' %}",type:"Mountain" },
+  { id:"H027", name:"Shimla Ridge Hotel", city:"Shimla", price:4500, rating:4,  img:"{% static 'img/Shimla Ridge Hotel.jpg' %}", type:"Mountain" },
+  { id:"H028", name:"Pine Tree Stay", city:"Shimla", price:2900, rating:3,  img:"{% static 'img/Pine Tree Stay.jpg' %}", type:"Budget" },
+  { id:"H029", name:"Himalayan View Hotel", city:"Darjeeling", price:4700, rating:4,  img:"{% static 'img/Himalayan View Hotel.jpg' %}", type:"Mountain" },
+  { id:"H030", name:"Tea Garden Inn", city:"Darjeeling", price:3200, rating:4,  img:"{% static 'img/Tea Garden Inn.jpg' %}",type:"Boutique" },
+  { id:"H031", name:"Ooty Valley Resort", city:"Ooty", price:4400, rating:4,  img:"{% static 'img/Ooty Valley Resort.jpg' %}", type:"Resort" },
+  { id:"H032", name:"Hilltop Stay", city:"Ooty", price:2800, rating:3,  img:"{% static 'img/Hilltop Stay.jpg' %}", type:"Budget" },
+  { id:"H033", name:"Mussoorie Clouds Inn", city:"Mussoorie", price:4300, rating:4, img:"{% static 'img/Mussoorie Clouds Inn.jpg' %}", type:"Mountain" },
+  { id:"H034", name:"Valley View Retreat", city:"Mussoorie", price:3500, rating:4,  img:"{% static 'img/Valley View Retreat.jpg' %}", type:"Boutique" },
+  { id:"H035", name:"Ganga Riverside Stay", city:"Rishikesh", price:3600, rating:4,  img:"{% static 'img/Ganga Riverside Stay.jpg' %}", type:"Retreat" },
+  { id:"H036", name:"Yoga Valley Resort", city:"Rishikesh", price:4100, rating:4,  img:"{% static 'img/Yoga Valley Resort.jpg' %}", type:"Retreat" },
+  { id:"H037", name:"Ghat View Hotel", city:"Varanasi", price:3400, rating:4,  img:"{% static 'img/Ghat View Hotel.jpg' %}", type:"Heritage" },
+  { id:"H038", name:"Kashi Heritage Inn", city:"Varanasi", price:2600, rating:3,  img:"{% static 'img/Kashi Heritage Inn.jpg' %}", type:"Budget" },
+  { id:"H039", name:"Taj View Hotel", city:"Agra", price:5200, rating:5,  img:"{% static 'img/Taj View Hotel.jpg' %}", type:"Premium" },
+  { id:"H040", name:"Agra Central Lodge", city:"Agra", price:2800, rating:3,  img:"{% static 'img/Agra Central Lodge.jpg' %}",type:"Budget" },
+  { id:"H041", name:"Golden Beach Resort", city:"Puri", price:4100, rating:4, img:"{% static 'img/Golden Beach Resort.jpg' %}", type:"Resort" },
+  { id:"H042", name:"Jagannath Dham Stay", city:"Puri", price:2600, rating:3,  img:"{% static 'img/Jagannath Dham Stay.jpg' %}", type:"Budget" },
+  { id:"H043", name:"Temple City Inn", city:"Bhubaneswar", price:3300, rating:4,  img:"{% static 'img/Temple City Inn.jpg' %}", type:"Business" },
+  { id:"H044", name:"Bhubaneswar Residency", city:"Bhubaneswar", price:2700, rating:3,  img:"{% static 'img/Bhubaneswar Residency.jpg' %}", type:"Budget" },
+  { id:"H045", name:"Brahmaputra View Hotel", city:"Guwahati", price:3600, rating:4,  img:"{% static 'img/Brahmaputra View Hotel.jpg' %}",type:"Business" },
+  { id:"H046", name:"City Hub Guwahati", city:"Guwahati", price:2600, rating:3,  img:"{% static 'img/City Hub Guwahati.jpg' %}", type:"Budget" },
+  { id:"H047", name:"Pine Hills Hotel", city:"Shillong", price:4200, rating:4, img:"{% static 'img/Pine Hills Hotel.jpg' %}", type:"Mountain" },
+  { id:"H048", name:"Shillong Valley Inn", city:"Shillong", price:3100, rating:4,  img:"{% static 'img/Shillong Valley Inn.jpg' %}", type:"Boutique" },
+  { id:"H049", name:"Dubai Marina Suites", city:"Dubai", price:13500, rating:5,  img:"{% static 'img/Dubai Marina Suites.jpg' %}", type:"Luxury" },
+  { id:"H050", name:"Desert View Resort", city:"Dubai", price:9200, rating:4,  img:"{% static 'img/Desert View Resort.jpg' %}", type:"Resort" },
+  { id:"H051", name:"Orchard City Hotel", city:"Singapore", price:14000, rating:5,  img:"{% static 'img/Orchard City Hotel.jpg' %}", type:"Premium" },
+  { id:"H052", name:"Riverfront Inn", city:"Singapore", price:9800, rating:4, img:"{% static 'img/Riverfront Inn.jpg' %}", type:"Business" }
+];
+
+// 🌟 ELEMENT REFS
+const resultsEl = document.getElementById("hotelResults");
+let selectedHotel = null;
+const modal = document.getElementById("bookingModal");
+
+// ===================
+// HELPER FUNCTIONS
+// ===================
+function getHotelSummary(h) {
+  switch (h.type) {
+    case "Luxury": return `Upscale luxury stay in ${h.city} with high-end rooms and premium service.`;
+    case "Premium": return `Modern premium hotel ideal for comfort and business travel.`;
+    case "Business": return `Business-friendly stay with access to IT hubs.`;
+    case "Budget": return `Affordable clean rooms for budget travellers.`;
+    case "Resort": return `Relaxing resort stay perfect for holidays.`;
+    case "Heritage": return `Heritage-style stay showcasing culture.`;
+    case "Boutique": return `Personalised boutique hotel experience.`;
+    case "Mountain": return `Hill-station hotel with scenic views.`;
+    case "Retreat": return `Nature retreat perfect for yoga & calm trips.`;
+    default: return `Comfortable hotel stay in ${h.city}.`;
+  }
+}
+
+function getHotelFeatures(h) {
+  switch (h.type) {
+    case "Luxury": return [
+      "Premium rooms & services", "Fine dining", "Concierge support"
+    ];
+    case "Premium": return [
+      "Modern rooms", "Breakfast available", "Near business areas"
+    ];
+    case "Business": return [
+      "Work desk", "Wi-Fi", "Near IT parks"
+    ];
+    case "Budget": return [
+      "Basic clean rooms", "Affordable", "Good for students"
+    ];
+    case "Resort": return [
+      "Beach/greenery access", "Family friendly", "Holiday activities"
+    ];
+    case "Heritage": return [
+      "Heritage architecture", "Cultural stay", "Near monuments"
+    ];
+    case "Boutique": return [
+      "Stylish rooms", "Personal service", "Couple friendly"
+    ];
+    case "Mountain": return [
+      "Valley views", "Cool climate", "Nature friendly"
+    ];
+    case "Retreat": return [
+      "Peaceful location", "Yoga friendly", "Healthy food"
+    ];
+    default: return ["Clean rooms", "Good value", "Comfortable stay"];
+  }
+}
+
+// ===================
+// RENDER HOTELS
+// ===================
+function renderHotels(list) {
+  resultsEl.innerHTML = "";
+
+  if (!list.length) {
+    resultsEl.innerHTML = "<p>No hotels found.</p>";
+    return;
+  }
+
+  const topTen = list.slice(0, 10);
+
+  topTen.forEach(h => {
+    const summary = getHotelSummary(h);
+    const featuresHtml = getHotelFeatures(h).map(f => `<li>${f}</li>`).join("");
+
+    const card = document.createElement("div");
+    card.className = "hotel-card";
+
+    card.innerHTML = `
+      <img src="${h.img}" class="hotel-img">
+
+      <div class="hotel-info">
+        <h3>${h.name}</h3>
+        <small>${h.city} • ${"⭐".repeat(h.rating)}</small>
+        <p class="hotel-type">${h.type}</p>
+        <p class="item-summary">${summary}</p>
+        <ul class="item-points">${featuresHtml}</ul>
+      </div>
+
+      <div class="hotel-meta">
+        <div class="hotel-price">₹${h.price}</div>
+        <button class="btn-book" data-hotel-id="${h.id}" data-hotel-name="${h.name}">Book</button>
+      </div>
+    `;
+
+    resultsEl.appendChild(card);
+  });
+
+  attachBookButtons();
+}
+
+// ===================
+// SEARCH + FILTER
+// ===================
+function searchHotels() {
+  const dest = document.getElementById("destination").value.trim().toLowerCase();
+
+  let filtered = hotels;
+  if (dest) {
+    filtered = hotels.filter(h => h.city.toLowerCase().includes(dest));
+  }
+
+  applyFilters(filtered);
+}
+
+function applyFilters(list) {
+  const price = document.getElementById("filterPrice").value;
+  const rating = document.getElementById("filterRating").value;
+
+  let filtered = list;
+
+  if (price !== "ALL") {
+    filtered = filtered.filter(h =>
+      price === "BUDGET" ? h.price < 3000 :
+      price === "MID" ? (h.price >= 3000 && h.price <= 8000) :
+      price === "LUXURY" && h.price > 8000
+    );
+  }
+
+  if (rating !== "ALL") {
+    filtered = filtered.filter(h => h.rating == rating);
+  }
+
+  renderHotels(filtered);
+}
+
+document.getElementById("btnSearchHotel").onclick = searchHotels;
+document.getElementById("filterPrice").onchange = searchHotels;
+document.getElementById("filterRating").onchange = searchHotels;
+
+// ===================
+// BOOK MODAL
+// ===================
+function attachBookButtons() {
+  document.querySelectorAll(".btn-book").forEach(btn => {
+    btn.onclick = () => {
+      if (!isLoggedIn) {
+        window.location.href = "/login/";
+        return;
+      }
+
+      selectedHotel = btn.dataset.hotelId;
+      document.getElementById("modalHotelName").textContent = btn.dataset.hotelName;
+
+      modal.classList.add("show");
+      document.body.style.overflow = "hidden";
+    };
+  });
+}
+
+document.getElementById("btnCloseModal").onclick = () => {
+  modal.classList.remove("show");
+  document.body.style.overflow = "";
+};
+
+// ===================
+// CONFIRM REDIRECT
+// ===================
+document.getElementById("btnConfirmModal").onclick = () => {
+  if (!selectedHotel) return;
+
+  const hotelName = document.getElementById("modalHotelName").textContent;
+
+  const url = `/hotels/${selectedHotel}/booking/?hotel=${encodeURIComponent(hotelName)}`;
+  window.location.href = url;
+};
+
+// ===================
+// DEFAULT LOAD
+// ===================
+const defaultSorted = [...hotels].sort((a, b) => {
+  if (b.rating !== a.rating) return b.rating - a.rating;
+  return a.price - b.price;
+});
+
+renderHotels(defaultSorted);
+</script>
+
+{% endblock %}

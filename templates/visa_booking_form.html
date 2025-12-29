@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+<title>Apply for Visa — NatTrav</title>
+{% endblock %}
+
+{% block content %}
+<style>
+.visa-form-wrap {
+  margin-top: 100px;
+    padding: 70px 16px 40px;
+    display: flex;
+    justify-content: center;
+    background: linear-gradient(135deg, #001331, #003b79);
+}
+
+.visa-form-card {
+    max-width: 960px;
+    width: 100%;
+    background: #f3f8ff;
+    border: 1px solid #bcd4ff;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+}
+
+.visa-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #1e3a8a;
+}
+
+.form-grid {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #123a70;
+}
+
+.form-field input,
+.form-field select {
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #a6c2f5;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+    border-color: #2563eb;
+}
+
+.form-submit {
+    margin-top: 26px;
+    text-align: right;
+}
+
+.btn-submit {
+    padding: 12px 26px;
+    border-radius: 12px;
+    background: #2563eb;
+    color: #e5eeff;
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+</style>
+
+<section class="visa-form-wrap">
+  <div class="visa-form-card">
+
+    <h2 class="visa-title">Visa Application Request</h2>
+    <p style="margin-top:6px; color:#355d9d;">
+      Complete the form below to process your visa.
+    </p>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <input type="hidden" name="country" value="{{ country }}">
+      <input type="hidden" name="visa_type" value="{{ visa_type }}">
+
+      <div class="form-grid">
+
+        <div class="form-field">
+          <label>Full Name</label>
+          <input name="full_name" required>
+        </div>
+
+        <div class="form-field">
+          <label>Email</label>
+          <input type="email" name="email" required>
+        </div>
+
+        <div class="form-field">
+          <label>Mobile Number</label>
+          <input name="phone" required>
+        </div>
+
+        <div class="form-field">
+          <label>Passport Number</label>
+          <input name="passport_no" required>
+        </div>
+
+        <div class="form-field">
+          <label>Travel Start Date</label>
+          <input type="date" name="start_date" required>
+        </div>
+
+        <div class="form-field">
+          <label>Urgent Processing?</label>
+          <select name="urgent">
+            <option value="False">No</option>
+            <option value="True">Yes, Fast Track</option>
+          </select>
+        </div>
+
+      </div>
+
+      <div class="form-submit">
+        <button type="submit" class="btn-submit">Submit Request</button>
+      </div>
+
+    </form>
+  </div>
+</section>
+
+{% endblock %}

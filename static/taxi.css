@@ -1,0 +1,222 @@
+/* ===================== GLOBAL ===================== */
+body {
+  background: radial-gradient(circle at top, #000000 0, #111111 40%, #000000 100%);
+  color: #ffd641;
+  font-family: "Poppins", sans-serif;
+}
+
+.page-wrapper {
+  min-height: calc(100vh - 100px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 120px 20px 60px;
+}
+
+/* ======== MAIN CONTAINER ======== */
+.tour-container {
+  display: flex;
+  gap: 30px;
+  width: 100%;
+  max-width: 1550px;
+  justify-content: center;
+}
+
+/* ======== SIDEBAR FILTER ======== */
+.filter-box {
+  background: rgba(8, 8, 8, 0.75);
+  border: 1px solid rgba(255, 214, 65, 0.4);
+  padding: 20px;
+  width: 260px;
+  border-radius: 14px;
+  backdrop-filter: blur(4px);
+  height: max-content;
+}
+
+.filter-box h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+  color: #ffdd4d;
+}
+
+.filter-box label {
+  font-size: 13px;
+  opacity: 0.85;
+  margin-top: 10px;
+  display: block;
+}
+
+.filter-box select {
+  width: 100%;
+  background: #050505;
+  border: 1px solid rgba(255, 214, 65, 0.8);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: #ffe88a;
+  font-size: 14px;
+  outline: none;
+  margin-top: 6px;
+  transition: 0.25s;
+}
+
+.filter-box select:focus {
+  border-color: #ffec5c;
+  box-shadow: 0 0 0 1px rgba(255, 230, 100, 0.7);
+}
+
+/* ======== MAIN FORM + CARD SECTION ======== */
+.page-card {
+  position: relative;
+  background: rgba(15, 15, 15, 0.96);
+  border-radius: 22px;
+  border: 2px solid #ffd000;
+  box-shadow: 0 0 35px rgba(255, 208, 0, 0.4);
+  padding: 32px 32px 40px;
+  max-width: 760px;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Decorative Taxi Checker Strip */
+.page-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -10px;
+  width: 120%;
+  height: 18px;
+  background-image: linear-gradient(
+      45deg,
+      #000 25%,
+      #ffd000 25%,
+      #ffd000 50%,
+      #000 50%,
+      #000 75%,
+      #ffd000 75%,
+      #ffd000 100%
+  );
+  background-size: 30px 30px;
+}
+
+/* Title */
+.page-card h2 {
+  font-size: 28px;
+  margin-top: 18px;
+  margin-bottom: 8px;
+  color: #ffeb70;
+}
+
+.subtitle {
+  font-size: 14px;
+  opacity: 0.85;
+  margin-bottom: 24px;
+}
+
+/* ======== FORM STYLING ======== */
+.tour-form {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-row label {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.tour-form input,
+.tour-form select {
+  background: #050505;
+  border: 1px solid rgba(255, 214, 65, 0.8);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: #ffe88a;
+  font-size: 14px;
+  outline: none;
+  transition: 0.25s;
+}
+
+.tour-form input:focus,
+.tour-form select:focus {
+  border-color: #ffec5c;
+  box-shadow: 0 0 0 1px rgba(255, 230, 100, 0.7);
+}
+
+/* ======== BUTTONS ======== */
+.primary-btn {
+  margin-top: 8px;
+  padding: 11px 24px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+  background: linear-gradient(90deg, #ffd800, #ff9a00);
+  color: #191000;
+  box-shadow: 0 0 24px rgba(255, 210, 0, 0.8);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 32px rgba(255, 220, 0, 1);
+}
+
+/* ======== TAXI CARDS ======== */
+.tour-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(10, 10, 10, 0.92);
+  border: 1px solid rgba(255, 214, 65, 0.6);
+  padding: 18px 20px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  color: #ffe88a;
+  transition: 0.25s;
+}
+
+.tour-card:hover {
+  border-color: #ffe54b;
+  box-shadow: 0 0 18px rgba(255, 214, 65, 0.4);
+  transform: translateY(-2px);
+}
+
+.tour-info h3 {
+  font-size: 18px;
+  margin-bottom: 4px;
+  color: #ffeb6f;
+}
+
+.tour-meta {
+  text-align: right;
+}
+
+.tour-price {
+  font-size: 20px;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+/* Book button */
+.btn-book {
+  padding: 7px 18px;
+  background: #ffcc00;
+  color: #000;
+  font-weight: 700;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-book:hover {
+  background: #ffe15f;
+  box-shadow: 0 0 14px rgba(255, 214, 65, 0.7);
+}

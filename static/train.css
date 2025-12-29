@@ -1,0 +1,175 @@
+/* TRAIN THEME */
+body {
+  background: radial-gradient(circle at top, #101835 0, #050712 45%, #010208 100%);
+  color: #f9fbff;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Layout */
+.page-wrapper {
+  min-height: calc(100vh - 100px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 120px 20px 60px;
+}
+
+/* Card */
+.page-card {
+  position: relative;
+  background: rgba(5, 10, 30, 0.96);
+  border-radius: 22px;
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  box-shadow: 0 0 35px rgba(0, 255, 255, 0.2);
+  padding: 32px 32px 40px;
+  max-width: 1200px;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Train track lines */
+.page-card::before,
+.page-card::after {
+  content: "";
+  position: absolute;
+  height: 2px;
+  width: 160%;
+  background-image: linear-gradient(
+    to right,
+    rgba(0, 255, 255, 0.1) 20%,
+    rgba(0, 255, 255, 0.9) 50%,
+    rgba(0, 255, 255, 0.1) 80%
+  );
+  top: 22px;
+  left: -30%;
+  opacity: 0.5;
+  transform: skewX(-10deg);
+}
+.page-card::after {
+  top: auto;
+  bottom: 26px;
+  opacity: 0.35;
+}
+
+.page-card h2 {
+  font-size: 28px;
+  margin-bottom: 8px;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+}
+
+.subtitle {
+  font-size: 14px;
+  opacity: 0.75;
+  margin-bottom: 24px;
+}
+
+/* Form */
+.train-form {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-row label {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.train-form input,
+.train-form select {
+  background: #050817;
+  border: 1px solid rgba(0, 255, 255, 0.35);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: #f9fbff;
+  font-size: 14px;
+  outline: none;
+  transition: 0.25s;
+}
+
+.train-form input:focus,
+.train-form select:focus {
+  border-color: #15f4ff;
+  box-shadow: 0 0 0 1px rgba(21, 244, 255, 0.4);
+}
+
+/* Button */
+.primary-btn {
+  margin-top: 6px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  background: radial-gradient(circle at top, #3dffdf, #15c9ff);
+  color: #02040a;
+  box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.primary-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 28px rgba(0, 255, 255, 0.9);
+}
+
+/* Seat grid (seat_selection page) */
+.seat-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.seat-row {
+  display: flex;
+  gap: 8px;
+}
+
+.seat {
+  min-width: 48px;
+  padding: 8px 0;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 255, 255, 0.25);
+  background: #050817;
+  color: #f6fbff;
+  font-size: 12px;
+  cursor: pointer;
+  transition: 0.25s;
+}
+
+.seat:hover {
+  background: #12d5ff;
+  color: #02040a;
+}
+
+.confirm-btn {
+  width: 100%;
+}
+
+    .metro-map-wrapper {
+      margin-top: 32px;
+    }
+
+/* Map Styling */
+#metroMap {
+    height: 380px;
+    width: 100%;
+    border-radius: 18px;
+    margin-top: 32px;
+    border: 1px solid rgba(0,255,255,0.25);
+    box-shadow: 0 0 30px rgba(0,255,255,0.25);
+}
+
+.metro-map-note {
+    margin-top: 8px;
+    font-size: 12px;
+    opacity: 0.6;
+}

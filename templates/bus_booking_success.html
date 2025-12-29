@@ -1,0 +1,173 @@
+{% extends "base.html" %}
+
+{% block title %}
+<title>Bus Booking Successful — NatTrav</title>
+{% endblock %}
+
+{% block content %}
+
+<style>
+    /* ===== BUS SUCCESS PAGE ===== */
+
+.bus-success-wrapper {
+  margin-top: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 16px;
+    background: radial-gradient(circle at top, #020617 0, #020617 40%, #000 100%);
+}
+
+.bus-success-card {
+    width: 100%;
+    max-width: 640px;
+    background: rgba(15, 23, 42, 0.96);
+    border-radius: 20px;
+    border: 1px solid rgba(250, 204, 21, 0.6);
+    box-shadow: 0 0 40px rgba(250, 204, 21, 0.25);
+    padding: 28px 26px 30px;
+    text-align: center;
+    color: #f9fafb;
+    position: relative;
+    overflow: hidden;
+}
+
+/* subtle top glow strip */
+.bus-success-card::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 10%;
+    width: 80%;
+    height: 4px;
+    background: linear-gradient(90deg, #facc15, #f97316, #22c55e);
+    opacity: 0.8;
+    border-radius: 999px;
+}
+
+.bus-success-icon {
+    font-size: 40px;
+    margin-bottom: 8px;
+}
+
+.bus-success-title {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.bus-success-subtitle {
+    font-size: 14px;
+    opacity: 0.8;
+    margin-bottom: 20px;
+}
+
+/* Details box */
+.bus-success-details {
+    text-align: left;
+    background: rgba(15, 23, 42, 0.95);
+    border-radius: 14px;
+    border: 1px dashed rgba(250, 204, 21, 0.6);
+    padding: 14px 16px;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.bus-success-details p {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 4px 0;
+}
+
+.bus-success-details span {
+    opacity: 0.8;
+}
+
+.bus-success-details strong {
+    font-weight: 600;
+}
+
+/* Buttons */
+.bus-success-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.bus-btn-primary,
+.bus-btn-secondary {
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: 0.2s;
+}
+
+.bus-btn-primary {
+    background: linear-gradient(135deg, #facc15, #f97316);
+    color: #111827;
+    box-shadow: 0 0 20px rgba(250, 204, 21, 0.6);
+}
+
+.bus-btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 26px rgba(250, 204, 21, 0.9);
+}
+
+.bus-btn-secondary {
+    background: transparent;
+    color: #e5e7eb;
+    border-color: rgba(148, 163, 184, 0.7);
+}
+
+.bus-btn-secondary:hover {
+    border-color: #facc15;
+    color: #facc15;
+}
+
+/* Mobile */
+@media (max-width: 640px) {
+    .bus-success-card {
+        padding: 22px 18px 26px;
+    }
+
+    .bus-success-details p {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+</style>
+
+<section class="bus-success-wrapper">
+  <div class="bus-success-card">
+    <div class="bus-success-icon">🎉</div>
+    <h2 class="bus-success-title">Booking Confirmed!</h2>
+    <p class="bus-success-subtitle">
+      Your bus booking has been successfully completed.
+    </p>
+    <p>Thank you, {{ booking.full_name }}!</p>
+
+    <div class="bus-success-details">
+      <p><span>Bus</span><strong>{{ booking.bus_name }}</strong></p>
+      <p><span>Route</span><strong>{{ booking.from_place }} → {{ booking.to_place }}</strong></p>
+      <p><span>Date</span><strong>{{ booking.journey_date }}</strong></p>
+      <p><span>Passengers</span><strong>{{ booking.passengers }}</strong></p>
+      <p><span>Booking ID</span><strong>{{ booking.booking_id }}</strong></p>
+    </div>
+    <div class="bus-success-actions">
+      <a href="{% url 'bookings' %}" class="bus-btn-primary">
+        View All Bookings
+      </a>
+      <a href="{% url 'bus_booking' %}" class="bus-btn-secondary">
+        Book Another Bus
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

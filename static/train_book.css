@@ -1,0 +1,369 @@
+    /* ====== GLOBAL PAGE STYLE ====== */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+    }
+
+    body {
+        background: radial-gradient(circle at top, #5a2bcf 0, #12051f 40%, #05030a 100%);
+        color: #ffffff;
+    }
+
+    .page-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 40px 16px;
+        margin-top: 100px;
+
+    }
+
+    .page-inner {
+        width: 100%;
+        max-width: 1100px;
+    }
+
+    .page-title {
+        text-align: center;
+        margin-bottom: 18px;
+    }
+
+    .page-title h1 {
+        font-size: 28px;
+        letter-spacing: 0.05em;
+    }
+
+    .page-title p {
+        font-size: 14px;
+        opacity: 0.7;
+        margin-top: 4px;
+    }
+
+    /* ====== GLASS CARD ====== */
+    .glass-card {
+        background: rgba(15, 8, 30, 0.7);
+        border-radius: 18px;
+        padding: 18px 18px 22px;
+        border: 1px solid rgba(129, 230, 217, 0.25);
+        box-shadow: 0 18px 35px rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(18px);
+    }
+
+    /* ====== TABS ====== */
+    .tabs {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .tab-btn {
+        flex: 1;
+        max-width: 260px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(129, 230, 217, 0.3);
+        background: rgba(33, 20, 70, 0.9);
+        color: #d1ffe7;
+        font-size: 14px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: all 0.2s ease;
+    }
+
+    .tab-btn span.icon {
+        font-size: 16px;
+    }
+
+    .tab-btn.active {
+        background: linear-gradient(135deg, #7c3aed, #22d3ee);
+        color: #050816;
+        border-color: transparent;
+        box-shadow: 0 0 18px rgba(34, 211, 238, 0.6);
+    }
+
+    .tab-btn:hover:not(.active) {
+        border-color: rgba(244, 114, 182, 0.6);
+    }
+
+    /* ====== TAB CONTENT ====== */
+    .tab-content {
+        display: none;
+        animation: fadeIn 0.25s ease;
+    }
+
+    .tab-content.active {
+        display: block;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(4px); }
+        to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ====== FORM AREA ====== */
+    .search-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .field-group label {
+        font-size: 12px;
+        opacity: 0.8;
+        margin-bottom: 4px;
+        display: block;
+    }
+
+    .field-group input,
+    .field-group select {
+        width: 100%;
+        padding: 9px 10px;
+        border-radius: 12px;
+        border: 1px solid rgba(148, 163, 184, 0.5);
+        background: rgba(15, 23, 42, 0.7);
+        color: #e5f9ff;
+        font-size: 13px;
+        outline: none;
+    }
+
+    .field-group input:focus,
+    .field-group select:focus {
+        border-color: #22d3ee;
+        box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.3);
+    }
+
+    .pill-note {
+        font-size: 11px;
+        opacity: 0.65;
+        margin-bottom: 8px;
+    }
+
+    .btn-primary {
+        margin-top: 4px;
+        padding: 9px 16px;
+        border-radius: 999px;
+        border: none;
+        outline: none;
+        background: linear-gradient(135deg, #22d3ee, #a855f7);
+        color: #020617;
+        font-weight: 600;
+        font-size: 13px;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        box-shadow: 0 0 16px rgba(34, 211, 238, 0.6);
+    }
+
+    .btn-primary:hover {
+        filter: brightness(1.08);
+    }
+
+    /* ====== RESULTS LIST ====== */
+    .results-wrapper {
+        margin-top: 10px;
+        border-top: 1px solid rgba(148, 163, 184, 0.4);
+        padding-top: 12px;
+        max-height: 380px;
+        overflow-y: auto;
+        scrollbar-width: thin;
+    }
+
+    .results-wrapper::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    .results-wrapper::-webkit-scrollbar-thumb {
+        background: rgba(148, 163, 184, 0.6);
+        border-radius: 999px;
+    }
+
+    .train-card {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 12px;
+        margin-bottom: 10px;
+        border-radius: 14px;
+        background: radial-gradient(
+            circle at top left,
+            rgba(56, 189, 248, 0.22),
+            rgba(15, 23, 42, 0.95)
+        );
+        border: 1px solid rgba(94, 234, 212, 0.35);
+    }
+
+    .train-main {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+    }
+
+    .train-name {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .train-route {
+        font-size: 12px;
+        opacity: 0.78;
+    }
+
+    .train-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        font-size: 11px;
+        opacity: 0.85;
+    }
+
+    .chip {
+        padding: 3px 8px;
+        border-radius: 999px;
+        border: 1px solid rgba(129, 230, 217, 0.6);
+        font-size: 10px;
+        margin-left: 4px;
+    }
+
+    .time-block {
+        text-align: right;
+        font-size: 12px;
+    }
+
+    .time-block strong {
+        font-size: 15px;
+    }
+
+    .actions {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 4px;
+    }
+
+    .btn-book {
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: none;
+        background: linear-gradient(135deg, #f97316, #f97316);
+        color: #050816;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .btn-book:hover {
+        filter: brightness(1.1);
+    }
+
+    .badge-day {
+        font-size: 10px;
+        padding: 3px 7px;
+        border-radius: 999px;
+        background: rgba(15, 23, 42, 0.8);
+        border: 1px solid rgba(248, 250, 252, 0.3);
+        margin-left: 4px;
+    }
+
+    .empty-text {
+        font-size: 12px;
+        opacity: 0.75;
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    /* ====== MODAL ====== */
+    .modal-backdrop {
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.8);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 50;
+    }
+
+    .modal-backdrop.show {
+        display: flex;
+    }
+
+    .modal-card {
+        width: 90%;
+        max-width: 420px;
+        background: rgba(15, 23, 42, 0.95);
+        border-radius: 18px;
+        border: 1px solid rgba(52, 211, 153, 0.6);
+        padding: 18px 18px 16px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
+    }
+
+    .modal-card h3 {
+        font-size: 18px;
+        margin-bottom: 6px;
+    }
+
+    .modal-card p {
+        font-size: 13px;
+        opacity: 0.8;
+        margin-bottom: 10px;
+    }
+
+    .modal-card .modal-train-name {
+        font-size: 15px;
+        font-weight: 600;
+    }
+
+    .modal-actions {
+        margin-top: 14px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    .btn-outline {
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.8);
+        background: transparent;
+        color: #e5e7eb;
+        font-size: 12px;
+        cursor: pointer;
+    }
+
+    .btn-confirm {
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: none;
+        background: linear-gradient(135deg, #22c55e, #4ade80);
+        color: #020617;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .tiny-text {
+        font-size: 10px;
+        opacity: 0.6;
+        margin-top: 4px;
+    }
+
+    @media (max-width: 640px) {
+        .train-card {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        .time-block {
+            text-align: left;
+        }
+        .tab-btn {
+            font-size: 13px;
+        }
+    }

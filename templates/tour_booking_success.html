@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}
+<title>Tour Booked — NatTrav</title>
+{% endblock %}
+
+{% block content %}
+<style>
+.success-wrap {
+  margin-top: 100px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:60px 16px;
+    background: linear-gradient(135deg,#1e0000,#000000);
+}
+
+.success-card {
+    width:600px;
+    padding:30px;
+    background:#fff7ed;
+    border-radius:20px;
+    border:1px solid #edc8a1;
+    text-align:center;
+    box-shadow:0 20px 40px rgba(0,0,0,0.55);
+}
+
+.success-id {
+    margin:12px 0;
+    font-size:14px;
+    letter-spacing:3px;
+    color:#7a4316;
+    font-weight:700;
+}
+</style>
+
+<section class="success-wrap">
+  <div class="success-card">
+    <h2 style="color:red;">Tour Booking Successful!</h2>
+    <p style="color:lightblue;">Thank you, {{ booking.full_name }}!</p>
+
+    <p class="success-id">ID — {{ booking.booking_id }}</p>
+
+    <p style="color:gray;"><strong>Tour:</strong> {{ booking.tour_name }}</p>
+    <p style="color:gray;"><strong>Date:</strong> {{ booking.date }}</p>
+    <p style="color:gray;"><strong>Travellers:</strong> {{ booking.travellers }}</p>
+
+    <button onclick="window.location.href='{% url 'bookings' %}'"
+            style="margin-top:20px;padding:11px 26px;border-radius:10px;background:#d6782b;color:white;border:none;">
+      View Bookings
+    </button>
+  </div>
+</section>
+{% endblock %}

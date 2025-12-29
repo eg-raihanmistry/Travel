@@ -1,0 +1,333 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+<title>Home — NatTrav</title>
+{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'home.css' %}">
+
+<section class="home-wrapper">
+
+  <!-- ========== HERO ========== -->
+  <section class="hero-section">
+    <div class="hero-left glass-card hero-animate">
+      <p class="hero-badge">NatTrav • Smart Travel Platform</p>
+      <h1>Plan Your <b>Next Journey</b> in One Place</h1>
+      <p class="hero-sub">
+        Book train, bus, flight, ship, hotels & packages with real-time availability
+        and secure payments – powered by NatTrav.
+      </p>
+
+      <!-- SEARCH BOX -->
+      <div class="search-box">
+        <div class="search-row">
+          <select id="transportType" class="search-select">
+            <option value="train">🚆 Train</option>
+            <option value="bus">🚌 Bus</option>
+            <option value="flight">✈ Flight</option>
+            <option value="ship">🚢 Ship</option>
+            <option value="metro">🚇 Metro</option>
+          </select>
+
+          <input type="text" id="searchFrom" placeholder="From / City">
+          <input type="text" id="searchTo" placeholder="To / Destination">
+          <input type="date" id="searchDate">
+
+          <button class="search-btn" onclick="searchJourney()">Search</button>
+        </div>
+
+        <p class="search-help">
+          Tip: Start typing city or station name – we’ll match popular routes for you.
+        </p>
+      </div>
+
+      <!-- QUICK SHORTCUTS -->
+      <div class="quick-tabs">
+        <a href="{% url 'train_book' %}"><button>🚆 Train Finder</button></a>
+        <a href="{% url 'hotels' %}"><button>🏨 Hotels</button></a>
+        <a href="{% url 'holiday' %}"><button>🌍 Holiday Packages</button></a>
+        <a href="{% url 'taxi_booking' %}"><button>🚖 Taxi Booking</button></a>
+      </div>
+    </div>
+
+    <!-- HERO RIGHT STATS / PROMISES -->
+    <div class="hero-right">
+      <div class="stat-card float-anim">
+        <h3>25K+</h3>
+        <p>Tickets & stays booked through NatTrav demo platform.</p>
+      </div>
+
+      <div class="stat-card glow-anim">
+        <h3>24x7</h3>
+        <p>Support & helpdesk for your journeys.</p>
+      </div>
+
+      <div class="mini-promise glass-card">
+        <h4>Our Promise</h4>
+        <ul>
+          <li>✔ Real-time routes & schedules*</li>
+          <li>✔ Transparent pricing</li>
+          <li>✔ Zero spam, secure data</li>
+        </ul>
+        <p class="mini-note">*Demo project – no real bookings are made.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SERVICE SHORTCUTS BAR ========== -->
+  <section class="service-shortcuts">
+    <h2>Services</h2>
+    <p>Everything you need for a complete trip – in one smart platform.</p>
+    <div class="service-btn-row">
+      <a href="{% url 'hotels' %}"><button class="service-pill active">Hotels</button></a>
+      <a href="{% url 'holiday' %}"><button class="service-pill">Holiday Packages</button></a>
+      <a href="{% url 'visa' %}"><button class="service-pill">Visa Assistance</button></a>
+      <a href="{% url 'tours' %}"><button class="service-pill">Tours & Activities</button></a>
+      <a href="{% url 'guides' %}"><button class="service-pill">Tour Guides</button></a>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT NATTRAV ========== -->
+  <section class="about-section glass-card">
+    <div class="about-left">
+      <h2>About <span>NatTrav</span></h2>
+      <p>
+        NatTrav is a modern travel assistant built to show how a
+        full booking ecosystem can work — from trains and buses to
+        hotels and tour guides.  
+        It’s designed as a complete project for learning, portfolio
+        showcase and practical use cases.
+      </p>
+      <p>
+        You can browse routes, simulate bookings and experience a clean,
+        unified interface for different travel services, all connected
+        using Django on the backend.
+      </p>
+    </div>
+    <div class="about-right">
+      <div class="about-tag">Our Vision</div>
+      <p>
+        Make planning and managing trips as simple as sending a message –
+        with clear information, no confusion and one place to manage
+        everything.
+      </p>
+      <div class="about-grid">
+        <div>
+          <h4>🌐 Unified</h4>
+          <p>All major services under one dashboard.</p>
+        </div>
+        <div>
+          <h4>⚡ Fast</h4>
+          <p>Instant navigation between booking flows.</p>
+        </div>
+        <div>
+          <h4>🧠 Smart</h4>
+          <p>Logical routes, simple forms & clean UX.</p>
+        </div>
+        <div>
+          <h4>🛡 Secure</h4>
+          <p>Authentication & user-specific bookings.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HOW NATTRAV WORKS ========== -->
+  <section class="steps-section">
+    <h2>How NatTrav Works</h2>
+    <p class="sub">Simple flow from search to confirmed booking.</p>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <span class="step-num">01</span>
+        <h3>Search</h3>
+        <p>Use the home search to choose transport type, city and date.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">02</span>
+        <h3>Compare</h3>
+        <p>View curated lists of trains, buses, flights, ships or taxis.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">03</span>
+        <h3>Fill Details</h3>
+        <p>Enter passenger info in a clean, validated booking form.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">04</span>
+        <h3>Track Bookings</h3>
+        <p>All your demo bookings appear in one Bookings dashboard.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== OUR SERVICES (DETAILS) ========== -->
+  <section class="services-detail">
+    <h2>What You Can Book with NatTrav</h2>
+
+    <div class="services-grid">
+      <article class="svc-card">
+        <h3>🚆 Trains & Metro</h3>
+        <p>Search long-distance trains, local trains and metro services with
+          routes, timings and booking forms.</p>
+        <a href="{% url 'train_book' %}" class="svc-link">Open Train Finder →</a>
+      </article>
+
+      <article class="svc-card">
+        <h3>🚌 Buses</h3>
+        <p>Curated list of popular inter-city buses with timing, type and
+          quick booking page.</p>
+        <a href="{% url 'bus_booking' %}" class="svc-link">Browse Buses →</a>
+      </article>
+
+      <article class="svc-card">
+        <h3>✈ Flights</h3>
+        <p>Modern glass UI to explore flights and confirm demo flight bookings
+          with passenger details.</p>
+        <a href="{% url 'flight_booking' %}" class="svc-link">Find Flights →</a>
+      </article>
+
+      <article class="svc-card">
+        <h3>🚢 Ships & Cruises</h3>
+        <p>Beautiful sea-themed interface to try ship and cruise ticket booking.</p>
+        <a href="{% url 'ship_booking' %}" class="svc-link">View Routes →</a>
+      </article>
+
+      <article class="svc-card">
+        <h3>🏨 Hotels</h3>
+        <p>Hotel cards with pricing, location and booking forms for stays.</p>
+        <a href="{% url 'hotels' %}" class="svc-link">Browse Hotels →</a>
+      </article>
+
+      <article class="svc-card">
+        <h3>🌍 Packages & Tours</h3>
+        <p>Holiday packages and local tours connected with their own
+          booking flows.</p>
+        <a href="{% url 'holiday' %}" class="svc-link">View Packages →</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========== OUR PROMISES STRIP ========== -->
+  <section class="promise-strip">
+    <div class="promise-item">✅ Clear steps – no hidden pages</div>
+    <div class="promise-item">🧳 One demo login for all bookings</div>
+    <div class="promise-item">💡 Clean, readable UI for exams & projects</div>
+  </section>
+
+  <!-- ========== OUR TEAM ========== -->
+  <section class="team-section">
+    <h2>Meet the NatTrav Team</h2>
+    <p class="sub">
+      A small but focused team building a complete, full-stack travel project.
+    </p>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="avatar-circle">MS</div>
+        <h3>Md Ebrahim Sk</h3>
+        <p class="role">Project Lead & Full-Stack Developer</p>
+        <p class="bio">
+          Handles UI design, Django backend, database models and booking flows.
+        </p>
+      </div>
+
+      <div class="team-card ghost">
+        <div class="avatar-circle">UX</div>
+        <h3>Future Teammate</h3>
+        <p class="role">UI/UX Designer</p>
+        <p class="bio">Reserved slot – this project is ready to be extended as a real product.</p>
+      </div>
+
+      <div class="team-card ghost">
+        <div class="avatar-circle">API</div>
+        <h3>Future Integrations</h3>
+        <p class="role">Live API & Payments</p>
+        <p class="bio">NatTrav is structured so real APIs and payment gateways can be added later.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TESTIMONIALS (DEMO TEXT) ========== -->
+  <section class="testimonials-section">
+    <h2>What People Say</h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <p>“Perfect project to show in a resume – all features are in one place.”</p>
+        <span>— Demo User (Portfolio Review)</span>
+      </div>
+      <div class="testi-card">
+        <p>“Love the neon UI and separate booking flows for each service.”</p>
+        <span>— Friend Tester</span>
+      </div>
+      <div class="testi-card">
+        <p>“Feels like a real travel website, but built fully in Django.”</p>
+        <span>— Mentor Feedback</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== MAP SECTION ========== -->
+  <section class="map-section">
+    <h2>Explore Popular Places</h2>
+    <p class="sub">Start with Kolkata and expand to your favourite destinations.</p>
+    <div class="map-card glass-card">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3683.9200784370787!2d88.36388137441827!3d22.57264583219778!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a0277a1fb0da083%3A0xdeb6b36960e71bc5!2sKolkata%2C%20West%20Bengal!5e0!3m2!1sen!2sin!4v1709012345678!5m2!1sen!2sin"
+        width="100%" height="350" style="border:0;" allowfullscreen loading="lazy">
+      </iframe>
+    </div>
+  </section>
+
+  <!-- ========== CTA SECTION ========== -->
+  <section class="cta-section">
+    <div class="cta-card glass-card">
+      <h2>Ready to Explore NatTrav?</h2>
+      <p>
+        Login, try booking a few trains, buses, flights and hotels, then
+        show this project in your portfolio, viva or demo sessions.
+      </p>
+      <div class="cta-actions">
+        <a href="{% url 'bookings' %}"><button class="primary-cta">View My Bookings</button></a>
+        <a href="{% url 'train_book' %}"><button class="secondary-cta">Start with Trains</button></a>
+      </div>
+    </div>
+  </section>
+
+</section>
+
+<!-- ================= JAVASCRIPT ================= -->
+<script>
+  const URLS = {
+    train: "{% url 'train_book' %}",
+    bus: "{% url 'bus_booking' %}",
+    flight: "{% url 'flight_booking' %}",
+    ship: "{% url 'ship_booking' %}",
+  };
+
+  function searchJourney() {
+    const type = document.getElementById("transportType").value;
+    const from = document.getElementById("searchFrom").value.trim();
+    const to = document.getElementById("searchTo").value.trim();
+    const date = document.getElementById("searchDate").value;
+
+    if (!URLS[type]) {
+      alert("Invalid selection!");
+      return;
+    }
+
+    const base = URLS[type];
+    const params = new URLSearchParams({
+      type: type,
+      from: from,
+      to: to,
+      date: date,
+    });
+
+    window.location.href = `${base}?${params.toString()}`;
+  }
+</script>
+
+{% endblock %}

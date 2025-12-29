@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+<title>Taxi Booking — NatTrav</title>
+{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'taxi.css' %}">
+<section class="page-wrapper">
+  <div class="tour-container">
+
+    <!-- FILTER SIDEBAR -->
+    <aside class="filter-box">
+      <h3>Filters</h3>
+
+      <label>Trip Type</label>
+      <select id="filterType">
+        <option value="ALL">All</option>
+        <option>One Way</option>
+        <option>Round Trip</option>
+        <option>Local</option>
+      </select>
+
+      <label>Car Type</label>
+      <select id="filterCar">
+        <option value="ALL">All</option>
+        <option>Sedan</option>
+        <option>SUV</option>
+        <option>Hatchback</option>
+        <option>Taxi</option>
+      </select>
+    </aside>
+
+
+
+    <!-- MAIN CONTENT -->
+    <div class="page-card">
+      <h2>Taxi Booking</h2>
+      <p class="subtitle">Book city rides, airport taxis, long trips & local packages.</p>
+
+      <form class="tour-form" onsubmit="return false;">
+
+        <div class="form-row">
+          <label>Pickup</label>
+          <input id="pickup" type="text" placeholder="Kolkata / Airport / Barasat">
+        </div>
+
+        <div class="form-row">
+          <label>Drop</label>
+          <input id="drop" type="text" placeholder="Your destination">
+        </div>
+
+        <div class="form-row">
+          <label>Trip Type</label>
+          <select id="tripType">
+            <option value="ANY">Any</option>
+            <option>One Way</option>
+            <option>Round Trip</option>
+            <option>Local</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label>Date & Time</label>
+          <input id="tripDate" type="datetime-local">
+        </div>
+
+        <button class="primary-btn" id="btnSearchTaxi">Search</button>
+
+      </form>
+
+      <hr style="opacity:0.2;margin:20px 0;">
+      <div id="taxiResults"></div>
+
+    </div>
+  </div>
+</section>
+
+
+<script>
+const isLoggedIn = {% if user.is_authenticated %}true{% else %}false{% endif %};
+
+const taxis = [
+  { id:"T001", name:"Kolkata → Airport Sedan", from:"Kolkata", to:"Airport", type:"One Way", car:"Sedan", price:"₹699" },
+  { id:"T002", name:"Barasat → Park Street UberX", from:"Barasat", to:"Park Street", type:"One Way", car:"Hatchback", price:"₹520" },
+  { id:"T003", name:"Airport → Digha SUV", from:"Airport", to:"Digha", type:"Round Trip", car:"SUV", price:"₹2500" },
+  { id:"T004", name:"Sealdah → Howrah Taxi", from:"Sealdah", to:"Howrah", type:"Local", car:"Taxi", price:"₹180" },
+  { id:"T005", name:"Kolkata → Siliguri Innova", from:"Kolkata", to:"Siliguri", type:"Round Trip", car:"SUV", price:"₹8500" },
+
+  // 🔥 New 10 Added Below
+  { id:"T006", name:"Dumdum → New Town Prime Sedan", from:"Dumdum", to:"New Town", type:"One Way", car:"Sedan", price:"₹480" },
+  { id:"T007", name:"Howrah → Behala Mini Taxi", from:"Howrah", to:"Behala", type:"Local", car:"Taxi", price:"₹220" },
+  { id:"T008", name:"Esplanade → Salt Lake Office Ride", from:"Esplanade", to:"Salt Lake", type:"One Way", car:"Hatchback", price:"₹350" },
+  { id:"T009", name:"Airport → Haldia SUV", from:"Airport", to:"Haldia", type:"Round Trip", car:"SUV", price:"₹3100" },
+  { id:"T010", name:"Kolkata → Mandarmani Outstation", from:"Kolkata", to:"Mandarmani", type:"Round Trip", car:"Sedan", price:"₹3200" },
+  { id:"T011", name:"Barasat → Science City Shuttle", from:"Barasat", to:"Science City", type:"One Way", car:"Taxi", price:"₹410" },
+  { id:"T012", name:"Kharagpur → Kolkata Junction", from:"Kharagpur", to:"Kolkata", type:"One Way", car:"Sedan", price:"₹1700" },
+  { id:"T013", name:"Durgapur → Asansol Cab", from:"Durgapur", to:"Asansol", type:"One Way", car:"Sedan", price:"₹850" },
+  { id:"T014", name:"Silchar → Guwahati Highway Trip", from:"Silchar", to:"Guwahati", type:"Round Trip", car:"SUV", price:"₹5200" },
+  { id:"T015", name:"Howrah → Airport Local Premium", from:"Howrah", to:"Airport", type:"One Way", car:"Sedan", price:"₹650" }
+];
+
+
+const results = document.getElementById("taxiResults");
+
+function renderTaxis(list) {
+  results.innerHTML = "";
+
+  list.forEach(t => {
+    results.innerHTML += `
+      <div class="tour-card">
+        <div class="tour-info">
+          <h3>${t.name}</h3>
+          <small>${t.from} → ${t.to} • ${t.car} • ${t.type}</small>
+          <p style="margin-top:6px; opacity:0.8;">Fast, safe & affordable ride service.</p>
+        </div>
+
+        <div class="tour-meta">
+          <div class="tour-price">${t.price}</div>
+
+          <button class="btn-book"
+            data-id="${t.id}"
+            data-name="${t.name}"
+            data-from="${t.from}"
+            data-to="${t.to}"
+            data-type="${t.type}"
+            data-car="${t.car}"
+            data-price="${t.price}">
+            Book
+          </button>
+        </div>
+      </div>
+    `;
+  });
+
+  attachBookButtons();
+}
+
+function attachBookButtons() {
+  document.querySelectorAll(".btn-book").forEach(btn => {
+    btn.onclick = () => {
+      if (!isLoggedIn) return window.location.href = "/login/";
+
+      const params = new URLSearchParams({
+        name: btn.dataset.name,
+        from: btn.dataset.from,
+        to: btn.dataset.to,
+        type: btn.dataset.type,
+        car: btn.dataset.car,
+        price: btn.dataset.price,
+        datetime: document.getElementById("tripDate").value || ""
+      });
+
+      window.location.href = `/book-taxi/${btn.dataset.id}/?${params.toString()}`;
+    };
+  });
+}
+
+// search logic
+document.getElementById("btnSearchTaxi").onclick = () => {
+  let pick = document.getElementById("pickup").value.toLowerCase();
+  let drop = document.getElementById("drop").value.toLowerCase();
+  let type = document.getElementById("tripType").value;
+
+  let result = taxis.filter(t =>
+    (pick === "" || t.from.toLowerCase().includes(pick)) &&
+    (drop === "" || t.to.toLowerCase().includes(drop)) &&
+    (type === "ANY" || t.type === type)
+  );
+
+  renderTaxis(result);
+};
+
+// initial
+renderTaxis(taxis);
+</script>
+
+{% endblock %}

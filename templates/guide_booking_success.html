@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}
+<title>Guide Booking Submitted — NatTrav</title>
+{% endblock %}
+
+{% block content %}
+<style>
+.success-wrap {
+  margin-top: 100px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: #220034;
+}
+.success-box {
+    width: 500px;
+    background: #f7e8ff;
+    padding: 28px 30px;
+    border-radius: 18px;
+    border: 1px solid #d7b3ff;
+    text-align:center;
+    box-shadow:0 10px 50px rgba(0,0,0,0.5);
+}
+.success-box h2 {
+    color:#5a139b;
+    margin-bottom:6px;
+}
+label {
+    font-weight:600;
+    color:#7d2cd1;
+}
+.btn-back {
+    margin-top:18px;
+    background:#7e29c4;
+    color:#f4e9ff;
+    padding:10px 24px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    font-weight:600;
+}
+.btn-back:hover {
+    background:#5a139b;
+}
+</style>
+
+<section class="success-wrap">
+  <div class="success-box">
+    <h2>Thanks {{ booking.full_name }} 🎉</h2>
+    <p>Your guide booking request has been submitted.</p>
+
+    <p style="margin-top:6px;">Booking ID: <strong>{{ booking.booking_id }}</strong></p>
+
+    <div style="margin-top:14px;text-align:left;">
+      <p><label>Guide:</label> {{ booking.guide_name }}</p>
+      <p><label>Date:</label> {{ booking.date }}</p>
+      <p><label>Location:</label> {{ booking.city }}</p>
+      <p><label>Duration:</label> {{ booking.hours }} Hours</p>
+      <p><label>Contact:</label> {{ booking.phone }}</p>
+    </div>
+
+    <button class="btn-back"
+            onclick="window.location.href='{% url 'guides' %}'">
+      Back to Guides
+    </button>
+  </div>
+</section>
+
+{% endblock %}

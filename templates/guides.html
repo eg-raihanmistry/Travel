@@ -1,0 +1,539 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+<title>Tour Guides — NatTrav</title>
+{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 't_guides.css' %}">
+
+<section class="page-wrapper">
+  <div class="guide-container">
+
+    <!-- SIDEBAR -->
+    <aside class="filter-box">
+      <h3>Filters</h3>
+
+      <label>Guide Type</label>
+      <select id="filterType">
+        <option value="ALL">All</option>
+        <option value="Cultural">Cultural</option>
+        <option value="Adventure">Adventure</option>
+        <option value="City Walk">City Walk</option>
+        <option value="Wildlife">Wildlife</option>
+        <option value="Mountain">Mountain</option>
+      </select>
+
+      <label>Language</label>
+      <select id="filterLang">
+        <option value="ALL">All</option>
+        <option value="English">English</option>
+        <option value="Hindi">Hindi</option>
+        <option value="Bengali">Bengali</option>
+        <option value="Tamil">Tamil</option>
+      </select>
+
+      <h2 class="sidebar-title">Services</h2>
+      <nav class="services-menu">
+          <a href="{% url 'hotels' %}" class="menu-link ">Hotels</a>
+          <a href="{% url 'holiday' %}" class="menu-link">Holiday Packages</a>
+          <a href="{% url 'visa' %}" class="menu-link">Visa Assistance</a>
+          <a href="{% url 'tours' %}" class="menu-link">Tours &amp; Activities</a>
+          <a href="{% url 'guides' %}" class="menu-link active">Tour Guides</a>
+      </nav>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="page-card">
+      <h2>Tour Guides</h2>
+      <p class="subtitle">Hire verified local guides for culture walks, city tours & adventure trips.</p>
+
+      <form class="guide-form" onsubmit="return false;">
+        <div class="form-row">
+          <label>City</label>
+          <input id="guideCity" type="text" placeholder="Kolkata / Delhi / Goa / Jaipur">
+        </div>
+
+        <div class="form-row">
+          <label>Guide Type</label>
+          <select id="guideType">
+            <option value="ALL">Any</option>
+            <option value="Cultural">Cultural</option>
+            <option value="Adventure">Adventure</option>
+            <option value="City Walk">City Walk</option>
+            <option value="Wildlife">Wildlife</option>
+            <option value="Mountain">Mountain</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label>Language</label>
+          <select id="guideLanguage">
+            <option value="ALL">Any</option>
+            <option value="English">English</option>
+            <option value="Hindi">Hindi</option>
+            <option value="Bengali">Bengali</option>
+            <option value="Tamil">Tamil</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label>Date</label>
+          <input id="guideDate" type="date">
+        </div>
+
+        <button class="primary-btn" id="btnSearchGuide">Search Guides</button>
+      </form>
+
+      <hr style="opacity:0.2;margin:20px 0;">
+
+      <div id="guideResults"></div>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- GUIDE CONFIRM MODAL -->
+<div class="modal-backdrop" id="guideModal">
+  <div class="modal-card">
+      <h3>Confirm Guide Booking</h3>
+      <p id="modalGuideName" class="modal-main-text"></p>
+      <p id="modalGuideCity" class="modal-sub-text"></p>
+
+      <button class="btn-modal-continue" id="btnGuideConfirm">Continue</button>
+      <button class="btn-modal-cancel" id="btnGuideClose">Cancel</button>
+  </div>
+</div>
+
+<script>
+const isLoggedIn = {% if user.is_authenticated %}true{% else %}false{% endif %};
+const guideBookingUrl = "{% url 'guide_book' %}";
+const loginUrl = "{% url 'login' %}";
+
+/* ---------------- FULL GUIDE LIST ---------------- */
+const guides = [
+  {
+    id:"G01",
+    name:"Rahul Sen",
+    city:"Kolkata",
+    lang:"Bengali, Hindi, English",
+    primaryLang:"Bengali",
+    type:"Cultural",
+    price:1200,
+    rating:4.8,
+    img:"{% static "img/man1.jpg" %}",
+    experience:"5 Years",
+    summary:"Friendly old-city specialist focusing on North Kolkata, ghats and food lanes.",
+    features:[
+      "Detailed stories about colonial & local history",
+      "Street food recommendations and safe tasting spots",
+      "Best for first-time visitors & family travellers"
+    ]
+  },
+  {
+    id:"G02",
+    name:"Ayesha Sharma",
+    city:"Delhi",
+    lang:"Hindi, English",
+    primaryLang:"Hindi",
+    type:"City Walk",
+    price:1800,
+    rating:4.7,
+    img:"{% static "img/woman.jpg" %}",
+    experience:"3 Years",
+    summary:"Young energetic guide for Old Delhi & New Delhi citywalks.",
+    features:[
+      "Chandni Chowk, Red Fort surroundings & Jama Masjid area",
+      "Helps with metro, rickshaw and local navigation",
+      "Good for solo, friends & small groups"
+    ]
+  },
+  {
+    id:"G03",
+    name:"John Francis",
+    city:"Goa",
+    lang:"English, Hindi",
+    primaryLang:"English",
+    type:"Adventure",
+    price:2500,
+    rating:4.9,
+    img:"{% static "img/man1.jpg" %}",
+    experience:"7 Years",
+    summary:"Adventure guide for Goa water sports, island trips and party zones.",
+    features:[
+      "Knows hidden beaches & less-crowded sunset spots",
+      "Helps negotiate rates for activities & rentals",
+      "Great pick for youngsters & adventure lovers"
+    ]
+  },
+  {
+    id:"G04",
+    name:"Priya Nair",
+    city:"Chennai",
+    lang:"Tamil, English, Hindi",
+    primaryLang:"Tamil",
+    type:"Cultural",
+    price:1400,
+    rating:4.6,
+    img:"{% static "img/woman.jpg" %}",
+    experience:"4 Years",
+    summary:"Temple & culture focused guide around Chennai & Mahabalipuram.",
+    features:[
+      "Explains temple rituals in simple language",
+      "Helps with saree shopping & local cuisine suggestions",
+      "Ideal for families & senior travellers"
+    ]
+  },
+  {
+    id:"G05",
+    name:"Sahil Khan",
+    city:"Mumbai",
+    lang:"Hindi, English",
+    primaryLang:"Hindi",
+    type:"Wildlife",
+    price:2000,
+    rating:4.5,
+    img:"{% static "img/man1.jpg" %}",
+    experience:"6 Years",
+    summary:"Wildlife & nature guide for Sanjay Gandhi National Park and nearby treks.",
+    features:[
+      "Leads early morning nature walks & easy treks",
+      "Knowledge of local flora & fauna",
+      "Good for school groups & nature lovers"
+    ]
+  },
+  {
+    id:"G06",
+    name:"Liam Parker",
+    city:"Delhi",
+    lang:"English",
+    primaryLang:"English",
+    type:"City Walk",
+    price:1600,
+    rating:4.4,
+    img:"{% static "img/man1.jpg" %}",
+    experience:"2 Years",
+    summary:"English-speaking guide for backpackers & foreign tourists.",
+    features:[
+      "Focus on safe areas and photography viewpoints",
+      "Helps understand local customs & basic phrases",
+      "Perfect for solo foreign travellers"
+    ]
+  },
+
+  /* ---------------- 10 NEW GUIDES ---------------- */
+
+  {
+    id:"G07",
+    name:"Deepak Verma",
+    city:"Jaipur",
+    lang:"Hindi, English",
+    primaryLang:"Hindi",
+    type:"Cultural",
+    price:1700,
+    rating:4.9,
+    img:"{% static "img/man1.jpg" %}",
+    experience:"6 Years",
+    summary:"Heritage guide specializing in forts, palaces & street bazaars.",
+    features:[
+      "Amber Fort, Jantar Mantar, Hawa Mahal",
+      "Photography & royal history storytelling",
+      "Ideal for couples and culture enthusiasts"
+    ]
+  },
+  {
+    id:"G08",
+    name:"Maya Kapoor",
+    city:"Udaipur",
+    lang:"Hindi, English",
+    primaryLang:"English",
+    type:"City Walk",
+    price:1600,
+    rating:4.6,
+    img:"{% static "img/woman.jpg" %}",
+    experience:"4 Years",
+    summary:"Lake city expert focusing on palaces & boat rides.",
+    features:[
+      "City Palace guided tour",
+      "Boat ride arrangements",
+      "Great for families & premium travellers"
+    ]
+  },
+  {
+    id:"G09",
+    name:"Arun Das",
+    city:"Kolkata",
+    lang:"Bengali, English, Hindi",
+    primaryLang:"Bengali",
+    type:"Wildlife",
+    price:2200,
+    rating:4.7,
+    img:"{% static "img/man1.jpg" %}",
+    experience:"8 Years",
+    summary:"Sundarban wildlife expedition specialist.",
+    features:[
+      "Tiger reserve boat safari",
+      "Eco-friendly tour arrangements",
+      "Perfect for nature photographers"
+    ]
+  },
+  {
+    id:"G10",
+    name:"Zara Ahmed",
+    city:"Hyderabad",
+    lang:"Hindi, English, Telugu",
+    primaryLang:"Hindi",
+    type:"Cultural",
+    price:1500,
+    rating:4.8,
+    img:"{% static "img/woman.jpg" %}",
+    experience:"5 Years",
+    summary:"Heritage guide covering Charminar, Golconda & Old City food walks.",
+    features:[
+      "Historic mosques & pearl markets",
+      "Hyderabadi biryani food trail",
+      "Ideal for families & students"
+    ]
+  },
+  {
+    id:"G11",
+    name:"Chris Dsouza",
+    city:"Goa",
+    lang:"English",
+    primaryLang:"English",
+    type:"City Walk",
+    price:1900,
+    rating:4.5,
+    img:"{% static "img/man1.jpg" %}",
+    experience:"6 Years",
+    summary:"Portuguese heritage & churches expert.",
+    features:[
+      "Old Goa churches & museums",
+      "Catholic culture storytelling",
+      "Ideal for history travellers"
+    ]
+  },
+  {
+    id:"G12",
+    name:"Neha Patil",
+    city:"Pune",
+    lang:"Marathi, Hindi, English",
+    primaryLang:"Marathi",
+    type:"Adventure",
+    price:2100,
+    rating:4.9,
+    img:"{% static "img/woman.jpg" %}",
+    experience:"5 Years",
+    summary:"Trek guide for Lonavala, Rajmachi & Western Ghats.",
+    features:[
+      "Night camping & waterfall treks",
+      "Safety-first trekking",
+      "Great for students & groups"
+    ]
+  },
+  {
+    id:"G13",
+    name:"Vikram Singh",
+    city:"Shimla",
+    lang:"Hindi, English",
+    primaryLang:"Hindi",
+    type:"Mountain",
+    price:2400,
+    rating:4.9,
+    img:"{% static "img/man1.jpg" %}",
+    experience:"9 Years",
+    summary:"Himalayan hiking & nature guide.",
+    features:[
+      "Snow trails, ridge viewpoints",
+      "Adventure photography support",
+      "Perfect for adventure tourists"
+    ]
+  },
+  {
+    id:"G14",
+    name:"Tanishq Rao",
+    city:"Bangalore",
+    lang:"Kannada, English, Hindi",
+    primaryLang:"Kannada",
+    type:"City Walk",
+    price:1300,
+    rating:4.4,
+    img:"{% static "img/woman.jpg" %}",
+    experience:"3 Years",
+    summary:"Tech city guide covering markets & nightlife.",
+    features:[
+      "Indiranagar & MG Road walk",
+      "Local shopping + cafes",
+      "Great for groups & college students"
+    ]
+  },
+  {
+    id:"G15",
+    name:"Fatima Noor",
+    city:"Lucknow",
+    lang:"Hindi, Urdu, English",
+    primaryLang:"Urdu",
+    type:"Cultural",
+    price:1600,
+    rating:4.8,
+    img:"{% static "img/woman.jpg" %}",
+    experience:"6 Years",
+    summary:"Heritage & Nawabi cuisine walk specialist.",
+    features:[
+      "Bara Imambara, Chikan clothing markets",
+      "Street food trail (Tunday Kebab etc.)",
+      "Ideal for culture lovers"
+    ]
+  },
+  {
+    id:"G16",
+    name:"Rohan Chatterjee",
+    city:"Darjeeling",
+    lang:"Bengali, Nepali, Hindi, English",
+    primaryLang:"Nepali",
+    type:"Mountain",
+    price:2600,
+    rating:4.9,
+    img:"{% static "img/man1.jpg" %}",
+    experience:"10 Years",
+    summary:"Himalayan trek guide for Tiger Hill & tea estate tours.",
+    features:[
+      "Tea factory & plantation walk",
+      "Fog forest & nature photography",
+      "Perfect for couples & nature lovers"
+    ]
+  }
+];
+
+/* ---------------- RENDER ---------------- */
+
+let selectedGuide = null;
+const guideModal = document.getElementById("guideModal");
+const modalGuideName = document.getElementById("modalGuideName");
+const modalGuideCity = document.getElementById("modalGuideCity");
+
+function renderGuides(list) {
+  const container = document.getElementById("guideResults");
+  container.innerHTML = "";
+
+  if (!list.length) {
+    container.innerHTML = "<p>No guides found for your selection.</p>";
+    return;
+  }
+
+  list.forEach(g => {
+    const featuresHtml = g.features.map(f => `<li>${f}</li>`).join("");
+
+    container.innerHTML += `
+      <div class="guide-card">
+        <img src="${g.img}" class="guide-img">
+        <div class="guide-info">
+          <h3>${g.name}</h3>
+          <small>${g.city} • ${g.type} Guide • ${g.experience}</small>
+          <p class="item-summary">${g.summary}</p>
+          <ul class="item-points">
+            ${featuresHtml}
+          </ul>
+        </div>
+        <div class="guide-meta">
+          <div class="guide-rating">⭐ ${g.rating} / 5.0</div>
+          <div class="guide-price">₹${g.price} / day</div>
+          <small>${g.lang}</small><br>
+          <button class="btn-book"
+                  data-guide-id="${g.id}"
+                  data-guide-name="${g.name}"
+                  data-guide-city="${g.city}"
+                  data-guide-language="${g.primaryLang}"
+                  data-guide-type="${g.type}">
+            Hire Guide
+          </button>
+        </div>
+      </div>
+    `;
+  });
+
+  attachGuideButtons();
+}
+
+function attachGuideButtons() {
+  document.querySelectorAll(".btn-book").forEach(btn => {
+    btn.onclick = () => {
+      if (!isLoggedIn) {
+        window.location.href = loginUrl;
+        return;
+      }
+
+      selectedGuide = {
+        id: btn.dataset.guideId,
+        name: btn.dataset.guideName,
+        city: btn.dataset.guideCity,
+        language: btn.dataset.guideLanguage,
+        type: btn.dataset.guideType
+      };
+
+      modalGuideName.textContent = selectedGuide.name;
+      modalGuideCity.textContent = `${selectedGuide.city} • ${selectedGuide.type} • ${selectedGuide.language}`;
+      guideModal.classList.add("show");
+    };
+  });
+}
+
+document.getElementById("btnGuideClose").onclick = () => {
+  guideModal.classList.remove("show");
+};
+
+document.getElementById("btnGuideConfirm").onclick = () => {
+  if (!selectedGuide) return;
+  const url = `${guideBookingUrl}?id=${encodeURIComponent(selectedGuide.id)}&name=${encodeURIComponent(selectedGuide.name)}`;
+  window.location.href = url;
+};
+
+/* ---------------- FILTERS ---------------- */
+
+function filterGuides() {
+  const city = document.getElementById("guideCity").value.trim().toLowerCase();
+  const typeMain = document.getElementById("guideType").value;
+  const langMain = document.getElementById("guideLanguage").value;
+  const typeSide = document.getElementById("filterType").value;
+  const langSide = document.getElementById("filterLang").value;
+
+  let result = guides;
+
+  if (city) {
+    result = result.filter(g => g.city.toLowerCase().includes(city));
+  }
+
+  const typeToApply = typeMain !== "ALL" ? typeMain :
+                      (typeSide !== "ALL" ? typeSide : "ALL");
+
+  if (typeToApply !== "ALL") {
+    result = result.filter(g => g.type === typeToApply);
+  }
+
+  const langToApply = langMain !== "ALL" ? langMain :
+                      (langSide !== "ALL" ? langSide : "ALL");
+
+  if (langToApply !== "ALL") {
+    result = result.filter(g =>
+      g.lang.toLowerCase().includes(langToApply.toLowerCase())
+    );
+  }
+
+  renderGuides(result);
+}
+
+document.getElementById("btnSearchGuide").onclick = filterGuides;
+document.getElementById("filterType").onchange = filterGuides;
+document.getElementById("filterLang").onchange = filterGuides;
+document.getElementById("guideType").onchange = filterGuides;
+document.getElementById("guideLanguage").onchange = filterGuides;
+
+/* INITIAL LOAD */
+renderGuides(guides);
+
+</script>
+
+{% endblock %}

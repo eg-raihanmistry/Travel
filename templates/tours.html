@@ -1,0 +1,349 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+<title>Tours & Activities — NatTrav</title>
+{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'tours_g.css' %}">
+
+<section class="page-wrapper">
+  <div class="tour-container">
+
+    <aside class="filter-box">
+      <h3>Filters</h3>
+
+      <label>Category</label>
+      <select id="filterCategory">
+        <option value="ALL">All</option>
+        <option value="Adventure">Adventure</option>
+        <option value="Sightseeing">Sightseeing</option>
+        <option value="Cultural">Cultural</option>
+        <option value="Water">Water Activities</option>
+        <option value="Wildlife">Wildlife</option>
+      </select>
+
+      <label>Budget</label>
+      <select id="filterBudget">
+        <option value="ALL">All</option>
+        <option value="LOW">Below ₹2,000</option>
+        <option value="MID">₹2,000 - ₹6,000</option>
+        <option value="HIGH">₹6,000+</option>
+      </select>
+
+      <h2 class="sidebar-title">Services</h2>
+      <nav class="services-menu">
+          <a href="{% url 'hotels' %}" class="menu-link ">Hotels</a>
+          <a href="{% url 'holiday' %}" class="menu-link">Holiday Packages</a>
+          <a href="{% url 'visa' %}" class="menu-link">Visa Assistance</a>
+          <a href="{% url 'tours' %}" class="menu-link active">Tours &amp; Activities</a>
+          <a href="{% url 'guides' %}" class="menu-link">Tour Guides</a>
+      </nav>
+    </aside>
+
+    <div class="page-card">
+      <h2>Tours & Activities</h2>
+      <p class="subtitle">Book local experiences, sightseeing tours, adventure activities & more.</p>
+
+      <form class="tour-form" onsubmit="return false;">
+
+        <div class="form-row">
+          <label>Location</label>
+          <input id="tourLocation" type="text" placeholder="Goa / Dubai / Manali">
+        </div>
+
+        <div class="form-row">
+          <label>Category</label>
+          <select id="tourCategory">
+            <option value="ALL">Any</option>
+            <option value="Adventure">Adventure</option>
+            <option value="Sightseeing">Sightseeing</option>
+            <option value="Cultural">Cultural</option>
+            <option value="Water">Water Activities</option>
+            <option value="Wildlife">Wildlife</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label>Budget</label>
+          <select id="tourBudget">
+            <option value="ALL">Any</option>
+            <option value="LOW">Below ₹2,000</option>
+            <option value="MID">₹2,000 - ₹6,000</option>
+            <option value="HIGH">₹6,000+</option>
+          </select>
+        </div>
+
+        <button class="primary-btn" id="btnSearchTours">Search</button>
+
+      </form>
+
+      <hr style="opacity:0.2;margin:20px 0;">
+
+      <div id="tourResults"></div>
+
+    </div>
+  </div>
+</section>
+
+<!-- TOUR CONFIRM MODAL -->
+<div class="modal-backdrop" id="tourModal">
+  <div class="modal-card">
+      <h3>Confirm Tour Booking</h3>
+      <p id="modalTourName" class="modal-main-text"></p>
+      <p id="modalTourLocation" class="modal-sub-text"></p>
+
+      <button class="btn-modal-continue" id="btnTourConfirm">Continue</button>
+      <button class="btn-modal-cancel" id="btnTourClose">Cancel</button>
+  </div>
+</div>
+
+<script>
+const isLoggedIn = {% if user.is_authenticated %}true{% else %}false{% endif %};
+const tourBookingUrl = "{% url 'tour_book' %}";
+const loginUrl = "{% url 'login' %}";
+
+const tours = [
+  {
+    id:"T01",
+    name:"Goa Water Sports Combo",
+    location:"Goa",
+    category:"Water",
+    price:2299,
+    img:"{% static "img/goawater.jpg" %}",
+    summary:"Beach adventure combo with multiple water sports in North Goa.",
+    features:[
+      "Jet ski, banana ride, bumper ride, parasailing",
+      "Safety gear + instructor support",
+      "Ideal for group & couples"
+    ]
+  },
+  {
+    id:"T02",
+    name:"Manali Paragliding & Snow Point",
+    location:"Manali",
+    category:"Adventure",
+    price:3500,
+    img:"{% static "img/manalipara.jpg" %}",
+    summary:"High-altitude paragliding with scenic snow valley experience.",
+    features:[
+      "Professional pilot & safety equipment",
+      "Solang Valley sightseeing",
+      "Best for adrenaline lovers"
+    ]
+  },
+  {
+    id:"T03",
+    name:"Delhi City Sightseeing (Full Day)",
+    location:"Delhi",
+    category:"Sightseeing",
+    price:1999,
+    img:"{% static "img/delhi.jpg" %}",
+    summary:"Guided tour of historical & cultural attractions of Delhi.",
+    features:[
+      "India Gate, Qutub Minar, Raj Ghat, Humayun Tomb",
+      "AC tempo traveller with guide",
+      "Ideal for tourists & students"
+    ]
+  },
+  {
+    id:"T04",
+    name:"Jaipur Heritage Walking Tour",
+    location:"Jaipur",
+    category:"Cultural",
+    price:1299,
+    img:"{% static "img/jaipur.jpg" %}",
+    summary:"Walk through ancient markets & royal architecture of Jaipur.",
+    features:[
+      "Local guide with storytelling",
+      "Street food & market visit",
+      "Great for photography lovers"
+    ]
+  },
+  {
+    id:"T05",
+    name:"Kaziranga Elephant Safari",
+    location:"Assam",
+    category:"Wildlife",
+    price:4499,
+    img:"{% static "img/elephant.jpg" %}",
+    summary:"Jungle safari to spot rhinos, deer & wildlife in Kaziranga.",
+    features:[
+      "Elephant safari or jeep upgrade",
+      "Permit + guided forest entry",
+      "Early morning slots available"
+    ]
+  },
+  {
+    id:"T20",
+    name:"Dubai Desert Safari with BBQ",
+    location:"Dubai",
+    category:"Adventure",
+    price:4200,
+    img:"{% static "img/bbq.jpg" %}",
+    summary:"Dune bashing + cultural entertainment + BBQ dinner.",
+    features:[
+      "4x4 Land Cruiser dune bashing",
+      "Live shows + BBQ dinner",
+      "Pickup & drop included"
+    ]
+  },
+  {
+    id:"T21",
+    name:"Singapore Night Safari",
+    location:"Singapore",
+    category:"Wildlife",
+    price:5600,
+    img:"{% static "img/safari.jpg" %}",
+    summary:"Unique night zoo experience with tram ride & animal shows.",
+    features:[
+      "Night Tram + shows",
+      "Pickup available (add-on)",
+      "Great family experience"
+    ]
+  },
+  {
+    id:"T22",
+    name:"Bangkok City Temple Tour",
+    location:"Bangkok",
+    category:"Cultural",
+    price:2600,
+    img:"{% static "img/bangkok.jpg" %}",
+    summary:"Visits to Wat Arun, Golden Buddha & major temples.",
+    features:[
+      "Entry tickets optional",
+      "English-speaking guide",
+      "Half-day tour"
+    ]
+  },
+  {
+    id:"T23",
+    name:"Bali Nusa Penida Island Trip",
+    location:"Bali",
+    category:"Water",
+    price:6100,
+    img:"{% static "img/bali.jpg" %}",
+    summary:"Full-day island trip with beaches and snorkelling.",
+    features:[
+      "Boat transfers + transport",
+      "Snorkelling gear included",
+      "Kelingking & Crystal Bay"
+    ]
+  }
+];
+
+let selectedTour = null;
+const tourModal = document.getElementById("tourModal");
+const modalTourName = document.getElementById("modalTourName");
+const modalTourLocation = document.getElementById("modalTourLocation");
+
+function renderTours(list) {
+  const res = document.getElementById("tourResults");
+  res.innerHTML = "";
+
+  list.forEach(t => {
+    const features = t.features.map(f => `<li>${f}</li>`).join("");
+
+    res.innerHTML += `
+      <div class="tour-card">
+        <img src="${t.img}" class="tour-img">
+        <div class="tour-info">
+          <h3>${t.name}</h3>
+          <small>${t.location} • ${t.category}</small>
+          <p class="item-summary">${t.summary}</p>
+          <ul class="item-points">${features}</ul>
+        </div>
+        <div class="tour-meta">
+          <div class="tour-price">₹${t.price}</div>
+          <button class="btn-book"
+                  data-tour-id="${t.id}"
+                  data-tour-name="${t.name}"
+                  data-tour-location="${t.location}"
+                  data-tour-category="${t.category}">
+            Book
+          </button>
+        </div>
+      </div>
+    `;
+  });
+
+  attachTourButtons();
+}
+
+function attachTourButtons() {
+  document.querySelectorAll(".btn-book").forEach(btn => {
+    btn.onclick = () => {
+      if (!isLoggedIn) {
+        window.location.href = loginUrl;
+        return;
+      }
+
+      selectedTour = {
+        id: btn.dataset.tourId,
+        name: btn.dataset.tourName,
+        location: btn.dataset.tourLocation,
+        category: btn.dataset.tourCategory
+      };
+
+      modalTourName.textContent = selectedTour.name;
+      modalTourLocation.textContent = `${selectedTour.location} • ${selectedTour.category}`;
+      tourModal.classList.add("show");
+    };
+  });
+}
+
+document.getElementById("btnTourClose").onclick = () => {
+  tourModal.classList.remove("show");
+};
+
+document.getElementById("btnTourConfirm").onclick = () => {
+  if (!selectedTour) return;
+  const url = `${tourBookingUrl}?id=${encodeURIComponent(selectedTour.id)}&name=${encodeURIComponent(selectedTour.name)}`;
+  window.location.href = url;
+};
+
+
+function filterTours() {
+  const loc = document.getElementById("tourLocation").value.toLowerCase();
+  const cat = document.getElementById("tourCategory").value;
+  const sideCat = document.getElementById("filterCategory").value;
+  const budget = document.getElementById("tourBudget").value;
+  const sideBudget = document.getElementById("filterBudget").value;
+
+  let result = tours;
+
+  if (loc) result = result.filter(t => t.location.toLowerCase().includes(loc));
+
+  const categoryToApply = cat !== "ALL" ? cat :
+                          (sideCat !== "ALL" ? sideCat : "ALL");
+
+  if (categoryToApply !== "ALL") {
+    result = result.filter(t => t.category === categoryToApply);
+  }
+
+  const budgetToApply = budget !== "ALL" ? budget :
+                        (sideBudget !== "ALL" ? sideBudget : "ALL");
+
+  if (budgetToApply !== "ALL") {
+    result = result.filter(t =>
+      budgetToApply === "LOW" ? t.price < 2000 :
+      budgetToApply === "MID" ? (t.price >= 2000 && t.price <= 6000) :
+      t.price > 6000
+    );
+  }
+
+  renderTours(result);
+}
+
+document.getElementById("btnSearchTours").onclick = filterTours;
+document.getElementById("filterCategory").onchange = filterTours;
+document.getElementById("filterBudget").onchange = filterTours;
+document.getElementById("tourCategory").onchange = filterTours;
+document.getElementById("tourBudget").onchange = filterTours;
+
+// initial load
+renderTours(tours);
+</script>
+
+{% endblock %}

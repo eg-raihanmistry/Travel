@@ -1,0 +1,240 @@
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body{
+            background: #0a1128;
+            color: white;
+            transition: 0.3s;
+        }
+
+
+/* Dark Mode (solid deep background + keep glass look) */
+        .dark-mode{
+            background: #050712;
+            color: #f5f5f5;
+        }
+
+        /* ================= HEADER ================= */
+        .main-header{
+            width: 100%;
+            padding: 12px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: absolute;
+            top: 0;
+            left: 0;
+            background: rgba(3, 6, 24, 0.75);
+            backdrop-filter: blur(18px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,234,255,0.2);
+        }
+
+        /* Logo */
+        .logo{
+            font-size: 26px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 1.5px;
+            text-shadow: 0 0 14px #00eaff;
+        }
+
+        /* Desktop Navigation */
+        .nav-links{
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-links a{
+            color: #fff;
+            padding: 8px 16px;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: 999px;
+            transition: 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links .active{
+            background: #00eaff;
+            color: #000;
+            box-shadow: 0 0 16px #00eaff;
+        }
+
+        /* Right Controls */
+        .right-controls{
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .login-btn{
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #00eaff, #00c853);
+            border: none;
+            color: #000;
+            border-radius: 999px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-btn:hover{
+            transform: translateY(-1px);
+            box-shadow: 0 0 18px rgba(0,234,255,0.9);
+        }
+
+        .theme-toggle{
+            padding: 8px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.15);
+            cursor: pointer;
+            font-size: 18px;
+            transition: 0.3s;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .theme-toggle:hover{
+            box-shadow: 0 0 12px #00eaff;
+        }
+
+        /* Hamburger */
+        .hamburger{
+            font-size: 26px;
+            color: #fff;
+            cursor: pointer;
+            display: none;
+        }
+
+        /* ================= TRANSPORT TABS ================= */
+        .transport-tabs{
+            position: absolute;
+            bottom: -55px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            padding: 10px 18px;
+            background: rgba(8, 17, 40, 0.85);
+            backdrop-filter: blur(16px);
+            border-radius: 18px;
+            border: 1px solid rgba(0,234,255,0.4);
+            z-index: 999;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.6);
+        }
+
+        /* Tab Buttons */
+        .tab{
+            background: rgba(255,255,255,0.08);
+            padding: 10px 22px;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.25);
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            letter-spacing: 0.3px;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .tab:hover{
+            background: #00eaff;
+            color: black;
+            box-shadow: 0 0 14px #00eaff;
+        }
+
+
+        /* =========== SIDEBAR (MOBILE MENU) =========== */
+        .sidebar{
+            position: fixed;
+            top: 0;
+            right: -280px;
+            width: 260px;
+            height: 100%;
+            background: rgba(3, 6, 24, 0.98);
+            backdrop-filter: blur(24px);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: 0.3s;
+            z-index: 1200;
+            box-shadow: -10px 0 25px rgba(0,0,0,0.8);
+        }
+
+        .sidebar a{
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            padding: 6px 0;
+        }
+
+        .sidebar a.active{
+            color: #00eaff;
+            font-weight: 600;
+        }
+
+        .sidebar-title{
+            color: #00eaff;
+            font-weight: 600;
+            margin-top: 10px;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar hr{
+            border-color: rgba(255,255,255,0.15);
+            margin: 8px 0;
+        }
+
+        .close-sidebar{
+            margin-top: 10px;
+            padding: 10px;
+            background: #ff1744;
+            border: none;
+            border-radius: 999px;
+            color: white;
+            cursor: pointer;
+        }
+
+        
+        /* FOOTER */
+        .footer{
+            text-align: center;
+            padding: 18px;
+            background: #020712;
+            color: white;
+            border-top: 1px solid rgba(0,234,255,0.2);
+        }
+
+
+                /* ========== RESPONSIVE ========== */
+        @media (max-width: 900px){
+
+            .nav-links{
+                display: none;
+            }
+
+            .hamburger{
+                display: block;
+            }
+
+            .main-header{
+                padding: 12px 18px;
+            }
+
+            /* Hide transport-tabs on mobile (use sidebar instead) */
+            .transport-tabs{
+                display: none;
+            }
+        }

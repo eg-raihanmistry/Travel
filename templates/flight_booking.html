@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+<title>Flight Booking — NatTrav</title>
+{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'flight.css' %}">
+
+<section class="page-wrapper">
+  <div class="page-card">
+
+    <h2>Flight Booking</h2>
+    <p class="subtitle">Popular flights shown first • Search to view full results</p>
+
+    <!-- SEARCH FORM -->
+    <form class="train-form" id="flightForm" onsubmit="return false;">
+      <div class="form-row">
+        <label>From</label>
+        <input id="from" type="text" placeholder="City / Airport">
+      </div>
+
+      <div class="form-row">
+        <label>To</label>
+        <input id="to" type="text" placeholder="City / Airport">
+      </div>
+
+      <div class="form-row">
+        <label>Travel Date</label>
+        <input id="date" type="date">
+      </div>
+
+      <div class="form-row">
+        <label>Class</label>
+        <select id="classType">
+          <option value="ANY">Any</option>
+          <option>Economy</option>
+          <option>Premium Economy</option>
+          <option>Business</option>
+          <option>First Class</option>
+        </select>
+      </div>
+
+      <button class="primary-btn" id="btnSearchFlight">Search Flights</button>
+    </form>
+
+    <hr style="border-color:rgba(0,120,255,0.3);margin:20px 0;">
+
+    <!-- RESULTS -->
+    <div id="flightResults"></div>
+
+  </div>
+</section>
+
+<script>
+  const isLoggedIn = {% if user.is_authenticated %}true{% else %}false{% endif %};
+
+  // POPULAR FLIGHTS
+  const popularFlights = [
+    { id: "F101", name: "Kolkata → Delhi | IndiGo", from: "Kolkata", to: "Delhi", time: "08:30", price: "₹5,499", class:"Economy" },
+    { id: "F102", name: "Mumbai → Dubai | Emirates", from: "Mumbai", to: "Dubai", time: "01:55", price: "₹18,400", class:"Economy" },
+    { id: "F103", name: "Kolkata → Bengaluru | Air India", from: "Kolkata", to: "Bengaluru", time: "19:40", price: "₹6,899", class:"Premium Economy" },
+    { id: "F104", name: "Delhi → London | British Airways", from: "Delhi", to: "London", time: "10:15", price: "₹48,500", class:"Business" }
+  ];
+
+  const allFlights = [
+    ...popularFlights,
+    { id: "F105", name: "Delhi → New York | Air India", from: "Delhi", to: "New York", time: "21:30", price: "₹92,000", class:"Business" },
+    { id: "F106", name: "Kolkata → Chennai | IndiGo", from: "Kolkata", to: "Chennai", time: "12:45", price: "₹4,299", class:"Economy" },
+    { id: "F107", name: "Mumbai → Singapore | Singapore Air", from: "Mumbai", to: "Singapore", time: "06:20", price: "₹26,000", class:"Premium Economy" },
+    { id: "F108", name: "Hyderabad → Kolkata | SpiceJet", from: "Hyderabad", to: "Kolkata", time: "16:10", price: "₹5,100", class:"Economy" }
+  ];
+
+  const resultsEl = document.getElementById("flightResults");
+
+  // Render Card
+  function renderFlightCard(f) {
+    const card = document.createElement("div");
+    card.className = "train-card";
+    card.style = `
+      background: rgba(255,255,255,0.9);
+      border:1px solid rgba(0,115,230,0.3);
+      padding:16px;
+      border-radius:14px;
+      margin-bottom:14px;
+      color:#012148;
+      backdrop-filter:blur(10px);
+    `;
+
+    card.innerHTML = `
+      <div style="display:flex;justify-content:space-between;">
+        <div>
+          <h3 style="margin:0;font-size:18px;">${f.name}</h3>
+          <p style="margin:4px 0">${f.from} → ${f.to}</p>
+          <p style="font-size:12px;opacity:0.8">${f.class}</p>
+        </div>
+
+        <div style="text-align:right;">
+          <strong style="font-size:20px;">${f.price}</strong><br>
+          
+          <button class="primary-btn btn-book"
+            data-id="${f.id}"
+            data-name="${f.name}"
+            data-from="${f.from}"
+            data-to="${f.to}"
+            data-time="${f.time}"
+            data-class="${f.class}">
+            Book
+          </button>
+        </div>
+      </div>
+    `;
+
+    resultsEl.appendChild(card);
+  }
+
+  // Attach Book Button
+  function attachBookButtons() {
+    document.querySelectorAll(".btn-book").forEach(btn => {
+      btn.onclick = () => {
+        if (!isLoggedIn) return window.location.href = "/login/";
+
+        const params = new URLSearchParams({
+          name: btn.dataset.name,
+          from: btn.dataset.from,
+          to: btn.dataset.to,
+          time: btn.dataset.time,
+          class: btn.dataset.class,
+          date: document.getElementById("date").value || ""
+        });
+
+        window.location.href = `/book-flight/${btn.dataset.id}/?${params.toString()}`;
+      };
+    });
+  }
+
+  // Search Logic
+  function searchFlights() {
+    const from = document.getElementById("from").value.trim();
+    const to = document.getElementById("to").value.trim();
+    const classType = document.getElementById("classType").value;
+
+    const filtered = allFlights.filter(f =>
+      (from === "" || f.from.toLowerCase().includes(from.toLowerCase())) &&
+      (to === "" || f.to.toLowerCase().includes(to.toLowerCase())) &&
+      (classType === "ANY" || f.class === classType)
+    );
+
+    resultsEl.innerHTML = "";
+    filtered.forEach(renderFlightCard);
+    attachBookButtons();
+  }
+
+  document.getElementById("btnSearchFlight").onclick = searchFlights;
+
+  // Initial Load
+  searchFlights();
+  
+</script>
+
+{% endblock %}

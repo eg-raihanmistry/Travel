@@ -1,0 +1,358 @@
+
+/* 🌍 BLUE THEME */
+.page-wrapper {
+    padding: 60px 0;
+    display: flex;
+    justify-content: center;
+    background: linear-gradient(135deg, #001331, #002a63);
+    margin-top: 100px;
+}
+
+.visa-container {
+    width: 90%;
+    max-width: 1400px;
+    display: flex;
+    gap: 30px;
+}
+
+/* SIDEBAR */
+.filter-box {
+    width: 260px;
+    background: #f3f8ff;
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid #b9cdee;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 120px;
+    height: fit-content;
+}
+
+.filter-box h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    font-weight: 700;
+    color: #234f9b;
+}
+
+.filter-box label {
+    margin: 12px 0 6px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #3059a8;
+}
+
+.filter-box select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #9eb6df;
+    outline: none;
+    background: #ffffff;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.filter-box select:focus {
+    border-color: #3059a8;
+    box-shadow: 0 0 6px rgba(80,120,210,0.25);
+}
+
+/* MAIN CARD */
+.page-card {
+    flex: 1;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 14px;
+    border: 1px solid #cad8f4;
+    box-shadow: 0px 6px 18px rgba(0,0,0,0.06);
+}
+
+.page-card h2 {
+    font-size: 30px;
+    font-weight: 700;
+    color: #1c488c;
+}
+
+.subtitle {
+    color: #3d5ea1;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+/* FORM */
+.visa-form {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.form-row label {
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #224b9b;
+}
+
+.visa-form input,
+.visa-form select {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #a7bcdf;
+    background: #fff;
+    outline: none;
+    font-size: 14px;
+}
+
+.visa-form input:focus,
+.visa-form select:focus {
+    border-color: #3059a8;
+}
+
+/* BUTTON */
+.primary-btn {
+    grid-column: span 4;
+    margin-top: 10px;
+    padding: 13px 22px;
+    background: #2e6ddf;
+    color: #eef3ff;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.primary-btn:hover {
+    background: #1f4eaa;
+}
+
+/* RESULT CARDS */
+.visa-card {
+    display: flex;
+    background: linear-gradient(135deg, #ffffff, #89b5ff);
+    padding: 18px;
+    margin-bottom: 20px;
+    border-radius: 14px;
+    border: 1px solid #c5d5f3;
+    box-shadow: 0px 4px 12px rgba(0,0,0,0.07);
+    gap: 18px;
+    transition: .25s;
+}
+
+.visa-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+.visa-img {
+    width: 160px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.visa-info h3 {
+    font-size: 20px;
+    color: #1e4580;
+    margin-bottom: 5px;
+}
+
+.visa-info small {
+    font-size: 12px;
+    color: #5571af;
+}
+
+/* DETAILS */
+.item-summary {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #3a5172;
+}
+
+.item-points {
+    margin-top: 6px;
+    padding-left: 18px;
+    font-size: 12px;
+    color: #577bae;
+}
+
+.item-points li {
+    margin-bottom: 3px;
+}
+
+/* RIGHT SIDE PRICE */
+.visa-meta {
+    margin-left: auto;
+    text-align: right;
+}
+
+.visa-price {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1f4faa;
+    margin-bottom: 10px;
+}
+
+.btn-apply {
+    padding: 8px 16px;
+    background: #2f6dd8;
+    color: #f0f5ff;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-apply:hover {
+    background: #214f9b;
+}
+
+/* SIDEBAR */
+.services-sidebar {
+    width: 260px;
+    background: linear-gradient(160deg, #050816 0%, #050816 40%, #091022 100%);
+    border-radius: 18px;
+    padding: 22px 20px 24px;
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.55);
+    position: sticky;
+    top: 100px;
+    align-self: flex-start;
+}
+
+.sidebar-title {
+    color: #f9fafb;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.services-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.menu-link {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 12px;
+    color: #e5e7eb;
+    font-size: 15px;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: background 0.25s ease, transform 0.15s ease, color 0.25s ease;
+}
+
+.menu-link:hover {
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateX(2px);
+    color: #ffffff;
+}
+
+.menu-link.active {
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: #ffffff;
+}
+
+
+/* SIDEBAR */
+
+.sidebar-title {
+    color: #000000;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+
+.services-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.menu-link {
+    display: block;
+    padding: 10px 14px;
+    border-radius: 12px;
+    color: #5d0000ff;
+    font-size: 15px;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: background 0.25s ease, transform 0.15s ease, color 0.25s ease;
+}
+
+.menu-link:hover {
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateX(2px);
+    color: #a97f00ff;
+}
+
+.menu-link.active {
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: #ffffff;
+}
+
+/* ====== SHARED MODAL STYLES (VISA) ====== */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,23,42,0.65);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.modal-backdrop.show {
+    display: flex;
+}
+
+.modal-card {
+    width: 360px;
+    max-width: 90%;
+    background: #f3f8ff;
+    border-radius: 16px;
+    padding: 22px 20px 18px;
+    border: 1px solid #bfdbfe;
+    box-shadow: 0 18px 40px rgba(15,23,42,0.45);
+    text-align: center;
+}
+
+.modal-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e3a8a;
+    margin-bottom: 6px;
+}
+
+.modal-main-text {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.modal-sub-text {
+    font-size: 12px;
+    color: #4b5563;
+    margin-bottom: 18px;
+}
+
+.btn-modal-continue,
+.btn-modal-cancel {
+    padding: 9px 20px;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 4px 6px;
+}
+
+.btn-modal-continue {
+    background: #2563eb;
+    color: #eff6ff;
+}
+
+.btn-modal-cancel {
+    background: transparent;
+    border: 1px solid #9ca3af;
+    color: #111827;
+}

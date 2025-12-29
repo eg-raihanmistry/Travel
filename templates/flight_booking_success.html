@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block title %}<title>Flight Booking Success</title>{% endblock %}
+
+{% block content %}
+<style>
+    /* GENERAL PAGE STYLE */
+body {
+  background: linear-gradient(to bottom, #1a62ff 0%, #8fd6ff 50%, #ffffff 100%);
+  font-family: "Poppins", sans-serif;
+  color: #012148;
+}
+
+/* WRAPPER */
+.page-wrapper.booking-bg {
+  margin-top: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+}
+
+/* GLASS BOOKING CARD */
+.booking-card {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(0, 115, 230, 0.25);
+  border-radius: 24px;
+  padding: 35px;
+  width: 480px;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 15px 45px rgba(0, 79, 160, 0.35);
+  animation: fadeIn 0.4s ease;
+}
+
+.booking-card h2 {
+  font-size: 26px;
+  margin-bottom: 6px;
+}
+
+.booking-card p {
+  opacity: 0.8;
+  margin-bottom: 20px;
+}
+
+/* FORM STYLING */
+.booking-card label {
+  display: block;
+  font-size: 13px;
+  margin: 10px 0 6px;
+  opacity: 0.8;
+}
+
+.booking-card input,
+.booking-card select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid rgba(0, 115, 230, 0.25);
+  border-radius: 12px;
+  font-size: 14px;
+  outline: none;
+  background: rgba(255,255,255,0.9);
+  transition: 0.25s;
+}
+
+.booking-card input:focus,
+.booking-card select:focus {
+  border-color: #00a8ff;
+  box-shadow: 0 0 0 2px rgba(0, 119, 255, 0.35);
+}
+
+/* BUTTON */
+.primary-btn {
+  margin-top: 25px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  background: linear-gradient(90deg, #008cff, #00e4ff);
+  color: #ffffff;
+  box-shadow: 0 12px 22px rgba(0, 140, 255, 0.55);
+  transition: 0.2s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 15px 28px rgba(0, 140, 255, 0.75);
+}
+
+/* SUCCESS PAGE */
+.success-wrap {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #1a62ff, #00e4ff, #ffffff);
+  padding: 60px 20px;
+}
+
+.success-box {
+  background: rgba(255,255,255,0.85);
+  border: 1px solid rgba(0,115,230,0.25);
+  border-radius: 22px;
+  padding: 40px;
+  width: 550px;
+  text-align: center;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 15px 45px rgba(0, 79, 160, 0.35);
+}
+
+.success-box h2 {
+  color: #014aad;
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.success-box p {
+  margin: 6px 0;
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+<section class="success-wrap">
+  <div class="success-box">
+    <h2>🎉 Flight Booked Successfully!</h2>
+    <p><strong>{{ booking.flight_name }}</strong></p>
+
+    <p>{{ booking.from_place }} → {{ booking.to_place }}</p>
+    <p>Date: {{ booking.journey_date }} at {{ booking.time }}</p>
+    <p>Passengers: {{ booking.passengers }}</p>
+    <p>Class: {{ booking.flight_class }}</p>
+
+    <p>Booking ID: <strong>{{ booking.booking_id }}</strong></p>
+
+    <a href="{% url 'bookings' %}" class="primary-btn" style="margin-top:25px; text-decoration:none; ">
+      View All Bookings
+    </a>
+  </div>
+</section>
+{% endblock %}

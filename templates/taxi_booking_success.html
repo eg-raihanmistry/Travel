@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}
+<title>Taxi Booking Confirmed — NatTrav</title>
+{% endblock %}
+
+{% block content %}
+<style>
+.success-wrap {
+  margin-top: 100px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:#020617;
+}
+.success-box {
+    width:480px;
+    background:#020617;
+    border-radius:18px;
+    border:1px solid rgba(250,204,21,0.5);
+    padding:24px 26px;
+    color:#e5e7eb;
+    text-align:center;
+    box-shadow:0 16px 60px rgba(0,0,0,0.7);
+}
+.success-box h2 {
+    margin-bottom:6px;
+}
+.tag {
+    display:inline-block;
+    padding:4px 10px;
+    border-radius:999px;
+    border:1px solid rgba(250,204,21,0.6);
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    margin-bottom:12px;
+}
+.row {
+    text-align:left;
+    font-size:14px;
+    margin-bottom:4px;
+}
+.row label {
+    font-weight:600;
+    color:#facc15;
+}
+.btn-main {
+    margin-top:18px;
+    padding:9px 22px;
+    border-radius:999px;
+    border:none;
+    background:linear-gradient(135deg,#facc15,#f97316);
+    color:#020617;
+    font-weight:700;
+    cursor:pointer;
+}
+</style>
+
+<section class="success-wrap">
+  <div class="success-box">
+    <div class="tag">Taxi Booking Confirmed</div>
+    <h2>Thanks {{ booking.full_name }} 🚕</h2>
+    <p>Your taxi booking has been created successfully.</p>
+    <p style="margin-top:10px;">Booking ID: <strong>{{ booking.booking_id }}</strong></p>
+    <div style="margin-top:14px;text-align:left;">
+      <p class="row"><label>Taxi:</label> {{ booking.taxi_name }}</p>
+      <p class="row"><label>Route:</label> {{ booking.pickup }} → {{ booking.drop }}</p>
+      <p class="row"><label>Trip Type:</label> {{ booking.trip_type }} • {{ booking.car_type }}</p>
+      <p class="row"><label>Date:</label> {{ booking.trip_date }} at {{ booking.trip_time }}</p>
+      <p class="row"><label>Passengers:</label> {{ booking.passengers }}</p>
+      <p class="row"><label>Contact:</label> {{ booking.phone }}</p>
+    </div>
+
+    <button class="btn-main" onclick="window.location.href='{% url 'bookings' %}'">
+      View All Bookings
+    </button>
+    <button class="btn-main" onclick="window.location.href='{% url 'taxi_bookings' %}'">
+      Book Another Taxi
+    </button>
+  </div>
+</section>
+
+{% endblock %}

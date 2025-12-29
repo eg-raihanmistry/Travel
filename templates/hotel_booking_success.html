@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}
+<title>Booking Confirmed — NatTrav</title>
+{% endblock %}
+
+{% block content %}
+<style>
+.success-wrap {
+  margin-top: 100px;
+    padding: 70px 16px 40px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: radial-gradient(circle at top,#111827,#020617);
+}
+
+.success-card {
+    max-width: 560px;
+    width: 100%;
+    background: radial-gradient(circle at top,#e9fce9,#ffffff);
+    border-radius: 20px;
+    padding: 26px 26px 30px;
+    box-shadow: 0 22px 60px rgba(0,0,0,0.55);
+    text-align:center;
+    border: 1px solid rgba(255,255,255,0.8);
+}
+
+.success-badge {
+    display:inline-block;
+    padding:6px 16px;
+    border-radius:999px;
+    background:#dcfce7;
+    color:#166534;
+    font-weight:600;
+    font-size:12px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+}
+
+.booking-id {
+    margin:10px 0 6px;
+    font-size:14px;
+    letter-spacing:0.25em;
+    font-weight:700;
+    color:#b45309;
+}
+
+.success-summary {
+    margin-top:16px;
+    font-size:14px;
+    text-align:left;
+    color:#374151;
+}
+
+.success-row {
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:6px;
+}
+
+.success-label {
+    font-weight:600;
+}
+
+.btn-success-home {
+    margin-top:20px;
+    padding:11px 26px;
+    border-radius:999px;
+    border:none;
+    cursor:pointer;
+    background:linear-gradient(135deg,#2563eb,#4f46e5);
+    color:#e5edff;
+    font-weight:600;
+    font-size:14px;
+}
+</style>
+
+<section class="success-wrap">
+  <div class="success-card">
+    <span class="success-badge">Booking confirmed</span>
+    <h2 style="margin-top:10px;  color: #563030ff;">Thank you, {{ booking.full_name }}!</h2>
+    <p style="color:red;">Your stay at <strong>{{ booking.hotel_name }}</strong> is now confirmed.</p>
+
+    <p class="booking-id">ID {{ booking.booking_id }}</p>
+
+    <div class="success-summary">
+      <div class="success-row">
+        <span class="success-label">Check-In</span>
+        <span>{{ booking.check_in }}</span>
+      </div>
+      <div class="success-row">
+        <span class="success-label">Check-Out</span>
+        <span>{{ booking.check_out }}</span>
+      </div>
+      <div class="success-row">
+        <span class="success-label">Guests / Rooms</span>
+        <span>{{ booking.guests }} guests · {{ booking.rooms }} room(s)</span>
+      </div>
+      <div class="success-row">
+        <span class="success-label">Contact</span>
+        <span>{{ booking.phone }} · {{ booking.email }}</span>
+      </div>
+    </div>
+
+    <button class="btn-success-home"
+            onclick="window.location.href='{% url 'hotels' %}'">
+      Back to Hotels
+    </button>
+  </div>
+</section>
+{% endblock %}

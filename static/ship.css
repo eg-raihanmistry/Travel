@@ -1,0 +1,114 @@
+/* SHIP THEME */
+body {
+  background: radial-gradient(circle at top, #003b66 0, #001729 45%, #00040b 100%);
+  color: #cfeeff;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Layout */
+.page-wrapper {
+  min-height: calc(100vh - 100px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 120px 20px 60px;
+}
+
+/* Card */
+.page-card {
+  position: relative;
+  background: rgba(67, 27, 135, 0.92);
+  border-radius: 24px;
+  border: 1px solid rgba(0, 168, 255, 0.4);
+  box-shadow: 0 0 40px rgba(0, 140, 255, 0.35);
+  padding: 32px 32px 40px;
+  max-width: 1000px;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Waves */
+.page-card::before,
+.page-card::after {
+  content: "";
+  position: absolute;
+  left: -40px;
+  right: -40px;
+  height: 40px;
+  background-image: radial-gradient(circle at 10px 10px, rgba(255,255,255,0.12) 2px, transparent 2px);
+  opacity: 0.35;
+}
+.page-card::before {
+  bottom: 0;
+}
+.page-card::after {
+  bottom: 20px;
+  opacity: 0.2;
+}
+
+.page-card h2 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 14px;
+  opacity: 0.8;
+  margin-bottom: 24px;
+}
+
+/* Form */
+.train-form {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-row label {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.train-form input,
+.train-form select {
+  background: rgba(85, 70, 255, 0.95);
+  border: 1px solid rgba(111, 209, 255, 0.8);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: #e6f6ff;
+  font-size: 14px;
+  outline: none;
+  transition: 0.25s;
+}
+
+.train-form input:focus,
+.train-form select:focus {
+  border-color: #56d6ff;
+  box-shadow: 0 0 0 1px rgba(86, 214, 255, 0.7);
+}
+
+/* Button */
+.primary-btn {
+  margin-top: 6px;
+  padding: 11px 24px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  background: linear-gradient(90deg, #00c4ff, #0077ff);
+  color: #e9f8ff;
+  box-shadow: 0 0 24px rgba(0, 160, 255, 0.9);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.primary-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 32px rgba(0, 175, 255, 1);
+}

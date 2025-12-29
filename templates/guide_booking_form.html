@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+<title>Hire Guide — NatTrav</title>
+{% endblock %}
+
+{% block content %}
+<style>
+.page-wrapper {
+  margin-top: 100px;
+    display: flex;
+    justify-content: center;
+    padding: 70px 0;
+    background: linear-gradient(135deg, #2b0036, #12001a);
+}
+.guide-form-card {
+    width: 780px;
+    background: #f7e8ff;
+    padding: 30px;
+    border-radius: 18px;
+    border: 1px solid #d7b3ff;
+    box-shadow: 0 12px 45px rgba(0,0,0,0.5);
+}
+h2 {
+    color: #5a139b;
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+.sub {
+    font-size: 14px;
+    color: #7e29c4;
+    margin-bottom: 18px;
+}
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 16px;
+}
+.field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #6a1cab;
+}
+.field input {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #caa5ff;
+    background: #ffffff;
+}
+textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 10px;
+    border: 1px solid #caa5ff;
+    border-radius: 12px;
+}
+input:focus, textarea:focus {
+    outline: none;
+    border-color: #8e3ce3;
+    box-shadow: 0 0 6px rgba(142,60,227,0.3);
+}
+.btn-main {
+    margin-top: 18px;
+    width: 100%;
+    padding: 12px;
+    background: #6d1bb8;
+    color: #f9ecff;
+    border-radius: 12px;
+    font-weight: 600;
+    border: none;
+    font-size: 15px;
+    cursor: pointer;
+}
+.btn-main:hover {
+    background: #5a139b;
+    transform: translateY(-2px);
+}
+</style>
+
+<section class="page-wrapper">
+  <div class="guide-form-card">
+
+    <h2>Hire Guide — {{ request.GET.name }}</h2>
+    <p class="sub">Fill this quick form. Our team will confirm booking and details.</p>
+
+<form method="POST">
+  {% csrf_token %}
+
+  <input type="hidden" name="guide_code" value="{{ request.GET.id }}">
+  <input type="hidden" name="guide_name" value="{{ request.GET.name }}">
+
+  <div class="form-grid">
+
+    <div class="field">
+      <label>Full Name</label>
+      <input type="text" name="full_name" required>
+    </div>
+
+    <div class="field">
+      <label>Mobile Number</label>
+      <input type="text" name="phone" required>
+    </div>
+
+    <div class="field">
+      <label>Email</label>
+      <input type="email" name="email" required>
+    </div>
+
+    <div class="field">
+      <label>City</label>
+      <input type="text" name="city" required>
+    </div>
+
+    <div class="field">
+      <label>Date</label>
+      <input type="date" name="date" required>
+    </div>
+
+    <div class="field">
+      <label>Hours</label>
+      <input type="number" name="hours" min="1" value="6">
+    </div>
+
+  </div>
+
+  <label style="margin-top:16px;display:block;font-weight:600;color:#6210a8;">
+    Special Notes
+  </label>
+  <textarea name="special_requests" placeholder="Pickup location, language preference, schedule..."></textarea>
+
+  <button class="btn-main">Submit Hiring Request</button>
+
+</form>
+
+  </div>
+</section>
+
+{% endblock %}

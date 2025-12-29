@@ -1,0 +1,136 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+<title>Book Tour — NatTrav</title>
+{% endblock %}
+
+{% block content %}
+<style>
+.tour-book-wrap {
+  margin-top: 100px;
+    padding: 70px 16px;
+    display: flex;
+    justify-content: center;
+    background: linear-gradient(135deg, #2a2a2a, #6495a8, #1d003a);
+}
+
+.tour-book-card {
+    max-width: 960px;
+    width: 100%;
+    background: #fff7ed;
+    border-radius: 18px;
+    padding: 30px;
+    border:1px solid #e7c29d;
+    box-shadow: 0 22px 60px rgba(0,0,0,0.55);
+}
+
+.tour-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #a24d11;
+}
+
+.form-grid {
+    margin-top: 18px;
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #8a4a1d;
+}
+
+.form-field input {
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #d9b392;
+    background: #fff;
+}
+
+.form-field input:focus {
+    border-color: #c46b1f;
+}
+
+.form-submit {
+    margin-top: 26px;
+    text-align: right;
+}
+
+.btn-submit {
+    padding: 12px 26px;
+    border-radius: 12px;
+    background: #d6782b;
+    color: #fff9ef;
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+</style>
+
+<section class="tour-book-wrap">
+  <div class="tour-book-card">
+
+    <h2 class="tour-title">Tour Booking Request</h2>
+    <p style="margin-top:6px;color:#7a4316;">
+      Fill your details to book this tour.
+    </p>
+
+    <form method="POST">
+      {% csrf_token %}
+
+      <!-- Auto-filled data from selected tour -->
+      <input type="hidden" name="tour_code" value="{{ tour_code }}">
+      <input type="hidden" name="city" value="{{ location }}">
+      <input type="hidden" name="category" value="{{ category }}">
+      <input type="hidden" name="tour_name" value="{{ tour_name }}">
+
+
+      <div class="form-grid">
+
+        <div class="form-field">
+          <label>Full Name</label>
+          <input name="full_name" required>
+        </div>
+
+        <div class="form-field">
+          <label>Email</label>
+          <input type="email" name="email" required>
+        </div>
+
+        <div class="form-field">
+          <label>Mobile Number</label>
+          <input name="phone" required>
+        </div>
+
+        <div class="form-field">
+          <label>Preferred Date</label>
+          <input type="date" name="date" required>
+        </div>
+
+        <div class="form-field">
+          <label>Number of Travellers</label>
+          <input type="number" name="travellers" min="1" value="2">
+        </div>
+
+      </div>
+
+      <div class="form-submit">
+        <button type="submit" class="btn-submit">Book Now</button>
+      </div>
+
+    </form>
+  </div>
+</section>
+
+{% endblock %}
